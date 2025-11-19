@@ -1,0 +1,445 @@
+// =============================================
+// UNIPEER DESIGN
+// =============================================
+
+$unikl-blue: #002147;
+$unikl-orange: #ff7f00;
+$white: #ffffff;
+
+/* disable transitions while page is loading to avoid layout jumps */
+body.loading * {
+  transition: none !important;
+}
+
+/* navbar height variable (adjusted for mobile) */
+:root {
+  --navbar-height: 56px; // default desktop
+}
+
+@media (max-width: 991px) {
+  :root {
+    --navbar-height: 120px; // approximate mobile height
+  }
+}
+
+/* ---------------------------
+   Navbar / action buttons
+   --------------------------- */
+.navbar-actions {
+  align-items: center !important;
+  display: flex;
+  gap: 0.8rem;
+
+  /* ✅ Updated Notification Button */
+  .notif-btn {
+    position: relative;
+    top: -1px;
+    border: none;
+    padding: 6px;
+    transition: all 0.2s ease;
+
+    .material-icons {
+      font-size: 22px;
+      vertical-align: middle;
+    }
+
+    &:hover {
+      background: #0d6efd;
+      color: $white;
+    }
+
+    // &:focus {
+    //   outline: none;
+    //   box-shadow: 0 0 0 3px rgba($unikl-blue, 0.15);
+    // }
+
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      background: $unikl-orange;
+      color: $white;
+      font-size: 0.6rem;
+      padding: 2px 5px;
+      border-radius: 10px;
+    }
+  }
+
+  .avatar-btn {
+    position: relative;
+    top: -2px;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    &:hover {
+      background: #f0f0f0;
+    }
+  }
+
+  .dropdown-menu {
+    border-radius: 12px;
+    padding: 0.4rem 0;
+  }
+}
+
+/* generic dropdown-menu styling */
+.navbar .dropdown-menu {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .dropdown-item {
+    border-radius: 0.4rem;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #e7f0ff;
+    }
+
+    small {
+      font-size: 0.7rem;
+    }
+  }
+
+  .dropdown-header {
+    color: #002147;
+  }
+}
+
+/* Enhanced Notification Dropdown */
+.notif-dropdown {
+  width: 380px;
+  max-height: 420px;
+  overflow-y: auto;
+  border-radius: 12px;
+
+  .dropdown-item {
+    border-bottom: 1px solid #f2f2f2;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background-color: #f7faff;
+    }
+
+    small {
+      font-size: 0.75rem;
+    }
+  }
+
+  .dropdown-item:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown-header {
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* small tweaks for navbar buttons/badges */
+.navbar .btn-outline-secondary {
+  border: none;
+  background: transparent;
+  color: $unikl-blue;
+
+  &:hover {
+    background: #f0f0f0;
+  }
+}
+
+.navbar .badge {
+  font-size: 0.65rem;
+}
+
+/* brand text */
+.logo-text {
+  color: $unikl-blue;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $unikl-orange;
+  }
+}
+
+/* ---------------------------
+   Dashboard layout
+   --------------------------- */
+.dashboard {
+  display: flex;
+  padding-top: var(--navbar-height);
+  min-height: calc(100vh - 56px);
+  background: #f8f9fa;
+  overflow: hidden;
+
+  /* Left sidebar */
+  .sidebar {
+    width: 250px;
+    position: fixed;
+    top: 62px; // matches spacing below navbar
+    left: 0;
+    height: calc(100vh - 62px); // adjust to match top offset
+    overflow-x: hidden;
+    overflow-y: auto; // keep vertical scroll
+    background: #fff;
+    border-right: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+    z-index: 1040;
+
+    // Desktop collapse (icon-only)
+    &.collapsed {
+      width: 80px;
+
+      .nav-text {
+        display: none;
+      }
+
+      .material-icons {
+        margin-right: 0 !important;
+      }
+
+      .sidebar-header h6 {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    // Mobile overlay behaviour
+    @media (max-width: 991px) {
+      transform: translateX(-100%);
+
+      &.open {
+        transform: translateX(0);
+      }
+    }
+
+    .nav-link {
+      color: #333;
+      padding: 10px 15px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #e7f0ff;
+        color: #0d6efd;
+      }
+
+      &.active {
+        background: #0d6efd;
+        color: white;
+      }
+    }
+  }
+
+  /* overlay used on mobile when sidebar opens */
+  .sidebar-overlay {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 56px);
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1035;
+
+    &.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  /* Right sidebar */
+  .right-sidebar {
+    width: 300px;
+    position: fixed;
+    top: 60px;
+    right: 0;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    z-index: 1040;
+
+    &.collapsed {
+      transform: translateX(100%);
+    }
+
+    .list-group-item {
+      border: none;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    @media (max-width: 991px) {
+      transform: translateX(100%);
+
+      &.open {
+        transform: translateX(0);
+      }
+    }
+  }
+
+  /* Main content adjustments when sidebars are present/collapsed */
+  .dashboard-content {
+    margin-right: 300px;
+    margin-left: 250px;
+    transition: all 0.3s ease;
+
+    @media (max-width: 991px) {
+      margin-right: 0;
+      margin-left: 0;
+    }
+  }
+
+  /* If left sidebar is collapsed, shrink left margin */
+  .sidebar.collapsed~.dashboard-content {
+    margin-left: 80px;
+  }
+
+  /* If right sidebar collapsed, remove right margin */
+  .right-sidebar.collapsed~.dashboard-content {
+    margin-right: 0;
+  }
+}
+
+/* ---------------------------
+   Calendar Card (right sidebar)
+   --------------------------- */
+.calendar-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  .calendar-container {
+    font-family: Arial, sans-serif;
+
+    .calendar-header {
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      button {
+        border-radius: 6px;
+        background: #f8f9fa;
+        border: 0;
+        padding: 0.25rem 0.4rem;
+
+        &:hover {
+          background: #e7f0ff;
+        }
+      }
+
+      .month-label {
+        font-weight: 600;
+        color: $unikl-blue;
+      }
+    }
+
+    /* weekdays and dates */
+    .calendar-weekdays,
+    .calendar-dates {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .calendar-weekdays {
+      font-size: 0.65rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #6c757d;
+    }
+
+    .calendar-dates {
+      flex-wrap: wrap;
+    }
+
+    /* day cell (compact) */
+    .calendar-day {
+      width: calc(100% / 7);
+      text-align: center;
+      padding: 3px 0;
+      font-size: 0.65rem;
+      cursor: default;
+      position: relative;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #f0f0f0;
+        border-radius: 6px;
+      }
+
+      &.empty {
+        background: transparent;
+        pointer-events: none;
+      }
+
+      &.is-today {
+        /* subtle outline for today */
+        box-shadow: inset 0 0 0 1px rgba(13, 110, 253, 0.12);
+        border-radius: 50%;
+      }
+    }
+
+    .calendar-day.text-muted {
+      color: #ccc !important;
+      pointer-events: none;
+    }
+
+    /* upcoming event day */
+    .calendar-day.upcoming {
+      color: #fff;
+      background-color: #0d6efd;
+      border-radius: 50%;
+
+      &:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #333;
+        color: #fff;
+        font-size: 0.65rem;
+        padding: 3px 6px;
+        border-radius: 4px;
+        white-space: nowrap;
+        z-index: 20;
+      }
+    }
+  }
+}
+
+/* Upcoming Sessions List (outside card) */
+.upcoming-sessions {
+  .list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border: none;
+    padding: 0.4rem 0;
+
+    .session-text {
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      max-width: calc(100% - 60px);
+      display: block;
+    }
+
+    .badge {
+      flex-shrink: 0;
+      margin-left: 0.5rem;
+    }
+  }
+}
+
+/* ---------------------------
+   Final imports
+   --------------------------- */
+@import "../node_modules/bootstrap/scss/bootstrap";
+@import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+@import "../node_modules/material-icons/iconfont/material-icons.css";

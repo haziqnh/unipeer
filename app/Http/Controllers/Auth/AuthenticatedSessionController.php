@@ -28,7 +28,21 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = $request->user();
+
+        // Admin redirect
+        if ($user->hasRole('admin')) {
+            return redirect()->intended('/admin/dashboard');
+        }
+
+        // Tutor redirect
+        if ($user->hasRole('tutor')) {
+            return redirect()->intended('/tutor/dashboard');
+        }
+
+        // Default = learner dashboard
+        return redirect()->intended('/learner/dashboard');
+
     }
 
     /**

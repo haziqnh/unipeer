@@ -1,0 +1,198 @@
+// =============================================
+// UNIPEER DESIGN
+// =============================================
+
+$unikl-blue: #002147;
+$unikl-orange: #ff7f00;
+$unikl-orange-dark: #e56f00;
+$white: #ffffff;
+
+body {
+    background: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+.login-wrapper {
+    padding: 0;
+    margin: 0;
+}
+.left-panel {
+    background: $unikl-blue;
+    color: $white;
+}
+
+.login-box {
+    //background: $unikl-blue;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+.strechedimg {
+    width: 100%;
+    height: 450px;
+   object-fit: fill;
+}
+
+
+.welcome-text {
+    background: $unikl-orange;
+    padding: 12px;
+    border: 1px solid $unikl-orange-dark;
+    border-radius: 6px;
+    color: $white;
+}
+
+.profile-circle {
+    width: 110px;
+    height: 110px;
+    background: #dcdcdc;
+    border-radius: 50%;
+    margin-top: 20px;
+}
+
+.form-control-lg {
+    background: #e0e0e0;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+}
+
+button {
+    font-size: 18px;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.btn-register {
+  background-color: transparent;
+  border: 2px solid $unikl-orange !important;
+  color: $unikl-orange !important;
+  transition: 0.3s;
+
+  &:hover {
+    background-color: $unikl-orange !important;
+    color: $white !important;
+  }
+}
+
+.btn-signup {
+  background-color: $unikl-blue !important;
+  border: 2px solid $unikl-blue !important;
+  color: $white !important;
+  transition: 0.3s;
+
+  &:hover {
+    background-color: $unikl-orange !important;
+    border: 2px solid $unikl-orange !important;
+    color: $white !important;
+  }
+}
+
+.btn-login {
+  background-color: $unikl-blue !important;
+  color: $white !important;
+  transition: 0.3s;
+
+  &:hover {
+    background-color: $unikl-orange-dark !important;
+  }
+}
+
+.login-image {
+    background: #bfbfbf;
+    background-size: fill;
+    background-position: center;
+}
+
+.footer {
+  background-color: $unikl-orange-dark;
+  color: #ffffff;
+  padding: 60px 0 30px;
+
+  .footer-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+  }
+
+  .footer-text {
+    color: #cfd3e1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .footer-heading {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #ffffff;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+
+    li {
+      margin-bottom: 8px;
+
+      a {
+        color: #cfd3e1;
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: $unikl-blue;
+        }
+      }
+    }
+  }
+
+  .footer-contact {
+    list-style: none;
+    padding: 0;
+
+    li {
+      color: #cfd3e1;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+
+      i {
+        color: $unikl-blue;
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .footer-social {
+    a {
+      display: inline-block;
+      color: #ffffff;
+      font-size: 1.3rem;
+      margin-right: 12px;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $unikl-blue;
+      }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+
+    p {
+      font-size: 0.9rem;
+      color: #cfd3e1;
+      margin: 0;
+    }
+  }
+}
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+@import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+@import "../node_modules/material-icons/iconfont/material-icons.css";
