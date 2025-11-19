@@ -1,0 +1,318 @@
+// =============================================
+// UNIPEER DESIGN
+// =============================================
+
+$unikl-blue: #002147;
+$unikl-orange: #ff7f00;
+$unikl-orange-dark: #e56f00;
+$white: #ffffff;
+
+header.navbar {
+  background-color: $white;
+  padding: 0.6rem 0;
+  transition: all 0.3s ease;
+  box-shadow: 0px 0px 19px 2px rgba(0, 0, 0, 0.24);
+
+  .logo-text {
+    color: $unikl-blue;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $unikl-orange;
+    }
+  }
+
+  .navbar-toggler {
+    border: none;
+    filter: invert(1);
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .nav-link {
+    color: $unikl-blue !important;
+    font-weight: 500;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+
+    &.active,
+    &:hover {
+      color: $unikl-orange !important;
+    }
+  }
+
+  .navbar-nav .nav-link.active {
+    color: #007bff !important;
+    font-weight: 600;
+    border-bottom: 2px solid #007bff;
+  }
+
+  .btn-login {
+    background-color: transparent;
+    border: 2px solid $unikl-orange;
+    color: $unikl-orange;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: $unikl-orange;
+      color: $white;
+    }
+  }
+
+  .btn-register {
+    background-color: $unikl-blue;
+    color: $white;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-weight: 500;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: $unikl-orange-dark;
+    }
+  }
+}
+
+body {
+  padding-top: 70px; // ensures content doesn't hide behind the fixed navbar
+}
+
+.hero {
+  width: 100%;
+  background: linear-gradient(-25deg, #eeeef3 50%, #ffffff 50%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  overflow-x: hidden; // prevents scrollbars on small screens
+  min-height: 100vh;
+  padding-top: 50px; // spacing below navbar
+  align-items: center;
+
+  .hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a237e;
+
+    span {
+      color: #007bff; // highlight accent color
+    }
+
+    @media (min-width: 992px) {
+      font-size: 3rem;
+    }
+  }
+
+  .hero-subtitle {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 550px;
+  }
+
+  .hero-buttons {
+    .btn-register {
+      background-color: #007bff;
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #0056b3;
+      }
+    }
+
+    .btn-outline-login {
+      color: #007bff;
+      border: 2px solid #007bff;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #007bff;
+        color: #fff;
+      }
+    }
+  }
+
+  .hero-img {
+    max-width: 570px;
+    border: 2px solid #000000;
+    border-radius: 10px;
+  }
+}
+
+.about {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 100px 0;
+
+  .about-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a237e;
+
+    span {
+      color: #007bff;
+    }
+
+    @media (min-width: 992px) {
+      font-size: 2.5rem;
+    }
+  }
+
+  .about-text {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .about-list {
+    list-style: none;
+    padding: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 10px;
+
+      i {
+        color: #007bff;
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .about-img {
+    max-width: 530px;
+    border: 2px solid #000000;
+    border-radius: 10px;
+  }
+}
+
+.footer {
+  background-color: #0d1b50;
+  color: #ffffff;
+  padding: 60px 0 30px;
+
+  .footer-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+  }
+
+  .footer-text {
+    color: #cfd3e1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .footer-heading {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #ffffff;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+
+    li {
+      margin-bottom: 8px;
+
+      a {
+        color: #cfd3e1;
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #007bff;
+        }
+      }
+    }
+  }
+
+  .footer-contact {
+    list-style: none;
+    padding: 0;
+
+    li {
+      color: #cfd3e1;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+
+      i {
+        color: #007bff;
+        margin-right: 10px;
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .footer-social {
+    a {
+      display: inline-block;
+      color: #ffffff;
+      font-size: 1.3rem;
+      margin-right: 12px;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #007bff;
+      }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+
+    p {
+      font-size: 0.9rem;
+      color: #cfd3e1;
+      margin: 0;
+    }
+  }
+}
+
+
+// // Floating animation for illustration
+// @keyframes float {
+//   0% {
+//     transform: translateY(0px);
+//   }
+
+//   50% {
+//     transform: translateY(-10px);
+//   }
+
+//   100% {
+//     transform: translateY(0px);
+//   }
+// }
+
+
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+@import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+@import "../node_modules/material-icons/iconfont/material-icons.css";
