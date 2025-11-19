@@ -1,0 +1,87 @@
+$unikl-blue: #002147;
+$unikl-orange: #ff7f00;
+$white: #ffffff;
+
+/* Learning Goals Tracker Enhancements */
+#goalForm {
+    input {
+        border-radius: 8px;
+    }
+
+    button {
+        border-radius: 8px;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background-color: $unikl-blue;
+            color: $white;
+            border-color: $unikl-blue;
+        }
+    }
+}
+
+.learning-goals .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f2f2f2;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+/* Learning Goals Tracker - Dropdown and collapse styles */
+#goalsList .list-group-item {
+    border: none;
+    border-bottom: 1px solid #f2f2f2;
+    transition: background 0.2s ease;
+
+    &:hover {
+        background-color: #f7faff;
+    }
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .dropdown .btn {
+        border: none;
+        color: #6c757d;
+
+        &:hover {
+            color: $unikl-blue;
+            background-color: #eef5ff;
+        }
+    }
+}
+
+#toggleGoalsList {
+    border-radius: 8px;
+    font-size: 0.8rem;
+
+    &:hover {
+        background: $unikl-blue;
+        color: $white;
+    }
+}
+
+
+/* Feedback Received Stars */
+.card .material-icons.text-warning {
+    font-size: 20px;
+}
+
+/* === Collapsible Cards Animation === */
+.card-header {
+    cursor: pointer;
+    user-select: none;
+}
+
+.expand-icon {
+    transition: transform 0.3s ease;
+}
+
+/* Rotate icon when collapse is open */
+.collapse.show+.expand-icon,
+.card-header[aria-expanded="true"] .expand-icon {
+    transform: rotate(180deg);
+}
