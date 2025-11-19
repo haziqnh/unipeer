@@ -11,7 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //Route middleware aliases
+        //Register middleware aliases for routes
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);

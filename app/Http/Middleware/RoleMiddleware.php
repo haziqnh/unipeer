@@ -19,11 +19,11 @@ class RoleMiddleware
         $user = Auth::user();
 
         if (!$user) {
-            abort(403, 'Access denied');
+            abort(403, 'Access denied'); // If user is not authenticated
         }
 
         if (!$user->roles()->whereIn('name', $roles)->exists()) {
-            abort(403, 'You do not have permissions to access this resource.');
+            abort(403, 'You do not have permissions to access this resource.'); // If user does not have any of the required roles
         }
 
         return $next($request);

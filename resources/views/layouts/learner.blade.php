@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Learner Panel') — UNIPeer</title>
+    <title>{{ config('app.name', 'Laravel') }} - @yield('title', 'Learner Panel')</title>
 
     <!-- Your custom CSS (already includes Bootstrap + icons) -->
     <link rel="stylesheet" href="{{ asset('css/panel_styles.css') }}">
