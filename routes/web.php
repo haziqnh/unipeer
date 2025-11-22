@@ -2,13 +2,16 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LearnerController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\SubjectController;
+// use App\Http\Controllers\TutorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('index');
 });
 
-Route::middleware('role:learner,tutor')
+Route::middleware('role:learner,tutor') 
     ->prefix('learner')
     ->group(function () {
         Route::get('/dashboard', [LearnerController::class, 'dashboard'])->name('learner.dashboard');
@@ -23,11 +26,12 @@ Route::middleware('role:learner,tutor')
 //         Route::get('/dashboard', [TutorController::class, 'index']);
 //     });
 
-// Route::middleware('role:admin,super_admin')
-//     ->prefix('admin')
-//     ->group(function () {
-//         Route::get('/dashboard', [AdminController::class, 'index']);
-//     });
+Route::middleware(['auth', 'role:admin, super_admin'])
+    ->prefix('admin')
+    ->group(function () {
+        Route::get('/dashboard', [AdminDashboard::class, 'dashboard'])->name('admin.dashboard');
+        Route::resource('subjects', SubjectController::class);
+    });
 
 
 
