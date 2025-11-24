@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\LearnerController;
+use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\SubjectController;
 // use App\Http\Controllers\TutorController;
@@ -14,7 +14,10 @@ Route::get('/', function () {
 Route::middleware('role:learner,tutor') 
     ->prefix('learner')
     ->group(function () {
-        Route::get('/dashboard', [LearnerController::class, 'dashboard'])->name('learner.dashboard');
+        Route::get('/dashboard', [LearnerDashboard::class, 'index'])->name('learner.dashboard');
+        Route::resource('learning-goals', \App\Http\Controllers\Learner\LearningGoalController::class)->only([
+            'store', 'update', 'destroy'
+        ]);
         // Route::get('/subjects', [LearnerController::class, 'subjects'])->name('learner.subjects');
         // Route::get('/feedback', [LearnerController::class, 'feedback'])->name('learner.feedback');
         // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');

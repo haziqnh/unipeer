@@ -61,4 +61,9 @@ class User extends Authenticatable
     {
         return $this->roles()->whereIn('name', $roles)->exists();
     }
+
+    public function learningGoals()
+    {
+        return $this->hasMany(LearningGoal::class);
+    }
 }

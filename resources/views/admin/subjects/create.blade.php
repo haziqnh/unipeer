@@ -5,7 +5,7 @@
 
     <h3 class="fw-bold text-primary mb-3">Add New Subject</h3>
 
-    <div class="card shadow-sm border-0">
+    <div class="card shadow-sm border-1">
         <div class="card-body">
 
             <form action="{{ route('subjects.store') }}" method="POST">

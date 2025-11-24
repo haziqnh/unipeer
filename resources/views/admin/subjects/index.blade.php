@@ -5,53 +5,121 @@
 @section('content')
 <div class="container-fluid mt-4">
 
-    <!-- Page Header -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="fw-bold text-primary">Subjects</h3>
-        <a href="{{ route('subjects.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-circle me-1"></i> Add Subject
-        </a>
-    </div>
-
-    <!-- Success Alert -->
+    <!-- Success Message -->
     @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <!-- Subjects Table -->
+    <!-- =========================
+         FORM CARD (ADD / EDIT)
+    ========================== -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h4 class="fw-bold text-primary mb-3">
+                @isset($subject)
+                    Edit Subject
+                @else
+                    Add Subject
+                @endisset
+            </h4>
+
+            <form action="
+                @isset($subject)
+                    {{ route('subjects.update', $subject->id) }}
+                @else
+                    {{ route('subjects.store') }}
+                @endisset
+            " method="POST">
+                @csrf
+
+                @isset($subject)
+                    @method('PUT')
+                @endisset
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Subject Code</label>
+                        <input type="text" name="code"
+                               value="{{ $subject->code ?? '' }}"
+                               class="form-control @error('code') is-invalid @enderror"
+                               placeholder="Ex: IDP00104" required>
+
+                        @error('code')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Subject Name</label>
+                        <input type="text" name="name"
+                               value="{{ $subject->name ?? '' }}"
+                               class="form-control @error('name') is-invalid @enderror"
+                               placeholder="Ex: Introduction to Programming" required>
+
+                        @error('name')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="mt-2">
+                    @isset($subject)
+                        <a href="{{ route('subjects.index') }}" class="btn btn-secondary">
+                            Cancel Edit
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i> Update Subject
+                        </button>
+                    @else
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-plus-circle me-1"></i> Add Subject
+                        </button>
+                    @endisset
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- =========================
+         SUBJECT LIST TABLE CARD
+    ========================== -->
     <div class="card shadow-sm border-0">
         <div class="card-body p-0">
 
-            <table class="table table-hover mb-0">
+            <h4 class="fw-bold text-primary px-3 pt-3">Subject List</h4>
+
+            <table class="table table-hover mb-0 mt-3">
                 <thead class="table-light">
                     <tr>
                         <th style="width: 70px;">ID</th>
-                        <th style="width: 120px;">Code</th>
+                        <th style="width: 140px;">Code</th>
                         <th>Subject Name</th>
                         <th style="width: 200px;">Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse($subjects as $subject)
+                    @forelse($subjects as $sub)
                     <tr>
-                        <td>{{ $subject->id }}</td>
-                        <td class="fw-bold">{{ $subject->code }}</td>
-                        <td>{{ $subject->name }}</td>
+                        <td>{{ $sub->id }}</td>
+                        <td class="fw-bold">{{ $sub->code }}</td>
+                        <td>{{ $sub->name }}</td>
                         <td>
-                            <a href="{{ route('subjects.edit', $subject->id) }}"
+                            <a href="{{ route('subjects.edit', $sub->id) }}"
                                class="btn btn-sm btn-warning">
-                               <i class="bi bi-pencil-square"></i> Edit
+                                <i class="bi bi-pencil-square"></i> Edit
                             </a>
 
-                            <form action="{{ route('subjects.destroy', $subject->id) }}"
+                            <form action="{{ route('subjects.destroy', $sub->id) }}"
                                   method="POST"
                                   class="d-inline">
                                 @csrf
                                 @method('DELETE')
-
-                                <button type="submit"
-                                        class="btn btn-sm btn-danger"
+                                <button class="btn btn-sm btn-danger"
                                         onclick="return confirm('Delete this subject?')">
                                     <i class="bi bi-trash"></i> Delete
                                 </button>

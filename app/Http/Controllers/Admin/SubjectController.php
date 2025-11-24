@@ -40,7 +40,7 @@ class SubjectController extends Controller
             'code' => $request->code,
         ]);
 
-        return redirect()->route('subjects.index')->with('success', 'Subject added successfully.');
+        return back()->with('success', 'Subject added successfully.');
     }
 
     /**
@@ -56,7 +56,9 @@ class SubjectController extends Controller
      */
     public function edit(Subject $subject)
     {
-        return view ('admin.subjects.edit', compact('subject'));
+        $subjects = Subject::all();
+
+        return view('admin.subjects.index', compact('subjects', 'subject'));
     }
 
     /**

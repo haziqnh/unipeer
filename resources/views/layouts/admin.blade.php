@@ -122,12 +122,18 @@
                 </li>
 
                 <li class="nav-item mt-auto">
-                    <form method="POST" action="{{ route('logout') }}">
+                    <a href="#"
+                        class="nav-link text-danger d-flex align-items-center"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="right"
+                        title="Logout"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                        <span class="material-icons me-2">logout</span>
+                        <span class="nav-text">Logout</span>
+                    </a>
+
+                    <form id="logout-form" method="POST" action="{{ route('logout') }}" class="d-none">
                         @csrf
-                        <button class="nav-link text-danger d-flex align-items-center border-0 bg-transparent w-100">
-                            <span class="material-icons me-2">logout</span>
-                            <span class="nav-text">Logout</span>
-                        </button>
                     </form>
                 </li>
             </ul>
