@@ -191,8 +191,8 @@
                     </form>
 
                     <ul class="list-group small" id="goalsList">
-                        @forelse ($goals as $goal)
-                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                        @forelse ($goals as $index => $goal)
+                        <li class="list-group-item d-flex justify-content-between align-items-start {{ $index >= 3 ? 'hidden-goal' : '' }}">
                             <div>
                                 {{-- Apply strikethrough class if completed --}}
                                 <span class="fw-semibold {{ $goal->is_completed ? 'text-decoration-line-through text-muted' : '' }}">
@@ -242,9 +242,9 @@
                     </ul>
 
                     {{-- Only show 'Show All' if there are more than a few goals (Optional client-side filtering) --}}
-                @if (count($goals) > 5)
+                @if (count($goals) > 3)
                 <div class="text-center mt-3">
-                    <button class="btn btn-sm btn-outline-primary" id="toggleGoalsList">Show All Goals</button>
+                    <button class="btn btn-sm btn-outline-primary" id="toggleGoalsList">Show All</button>
                 </div>
                 @endif
                 </div>

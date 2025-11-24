@@ -13,7 +13,7 @@ class DashboardController extends Controller
         $user = Auth::user();
         $userGoals = $user->learningGoals()
             ->orderBy('id', 'desc')
-            ->limit(6)
+            ->limit(10)
             ->get();
 
         return view('learner.dashboard', [
