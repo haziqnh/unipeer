@@ -170,13 +170,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
   const toggleBtn = document.getElementById("toggleGoalsList");
-  const extraGoal1 = document.getElementById("extraGoal1");
+  
+  // Select ALL goals that are currently hidden
+  const hiddenGoals = document.querySelectorAll("#goalsList .hidden-goal");
 
-  if (toggleBtn && extraGoal1) {
+  // Only proceed if the toggle button and hidden goals exist
+  if (toggleBtn && hiddenGoals.length > 0) {
     toggleBtn.addEventListener("click", () => {
-      const isCollapsed = extraGoal1.classList.contains("show");
-      extraGoal1.classList.toggle("show");
-      toggleBtn.textContent = isCollapsed ? "Show All Goals" : "Show Less";
+      let isShowingAll = toggleBtn.textContent.includes("Less");
+
+      // Loop through all hidden goals and toggle the 'show-goal' class
+      hiddenGoals.forEach(goal => {
+        // We use the 'show-goal' class here to override 'display: none'
+        goal.classList.toggle('show-goal');
+      });
+
+      // Update the button text based on the current state
+      if (isShowingAll) {
+        toggleBtn.textContent = "Show All";
+      } else {
+        toggleBtn.textContent = "Show Less";
+      }
     });
   }
 });

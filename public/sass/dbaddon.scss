@@ -59,9 +59,17 @@ $white: #ffffff;
     font-size: 0.8rem;
 
     &:hover {
-        background: $unikl-blue;
+        // background: $unikl-blue;
         color: $white;
     }
+}
+
+.hidden-goal {
+    display: none !important;
+}
+
+.show-goal {
+    display: flex !important; /* Use flex to override the list-group-item display */
 }
 
 
