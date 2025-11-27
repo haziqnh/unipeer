@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name', 'Laravel') }} - @yield('title', 'Learner Panel')</title>
 
-    <!-- Your custom CSS (already includes Bootstrap + icons) -->
+    <!-- Custom CSS (Bootstrap/Icons included) -->
     <link rel="stylesheet" href="{{ asset('css/panel_styles.css') }}">
     @stack('styles')
 </head>
@@ -37,22 +37,56 @@
                 <div class="dropdown">
                     <button class="btn btn-outline-primary notif-btn d-flex align-items-center justify-content-center"
                         id="notifDropdown" data-bs-toggle="dropdown">
+
                         <span class="material-icons">notifications</span>
-                        <span class="badge">3</span>
+
+                        @if($unreadCount > 0)
+                        <span class="badge">{{ $unreadCount }}</span>
+                        @endif
+
                     </button>
 
                     <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-0 notif-dropdown">
-                        <li class="dropdown-header fw-bold text-primary px-3 pt-3 pb-2">Notifications</li>
+
+                        <li class="dropdown-header fw-bold text-primary px-3 pt-3 pb-2 d-flex justify-content-between align-items-center">
+                            <span>Notifications</span>
+
+                            @if($unreadCount > 0)
+                            <a href="{{ route('notifications.readAll') }}"
+                                class="text-primary fw-normal"
+                                style="font-size: 13px;">
+                                Mark all as read
+                            </a>
+                            @endif
+                        </li>
+
                         <li>
                             <hr class="dropdown-divider m-0">
                         </li>
 
-                        <li>
-                            <a href="#" class="dropdown-item d-flex align-items-start py-3">
-                                <span class="material-icons text-primary me-3" style="font-size:22px;">event</span>
-                                <div>
-                                    <div class="fw-semibold text-dark">New Tutoring Session</div>
-                                    <small class="text-muted">You have a new session scheduled</small>
+                        @forelse ($notifications as $noti)
+
+                        <li class="{{ $noti->pivot->read_at ? 'notif-read' : 'notif-unread' }}">
+                            <a href="{{ route('notifications.read', $noti->id) }}" class="dropdown-item d-flex align-items-start py-3">
+
+                                {{-- Icon --}}
+                                <span class="material-icons {{ $noti->icon_data['color'] }} me-3" style="font-size:22px;">
+                                    {{ $noti->icon_data['icon'] }}
+                                </span>
+
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold text-dark">
+                                        {{ $noti->title }}
+                                    </div>
+
+                                    <small class="text-muted">
+                                        {{ $noti->body }}
+                                    </small>
+
+                                    <br>
+                                    <small class="text-muted">
+                                        {{ $noti->pivot->created_at->diffForHumans() }}
+                                    </small>
                                 </div>
                             </a>
                         </li>
@@ -60,7 +94,26 @@
                         <li>
                             <hr class="dropdown-divider m-0">
                         </li>
-                        <li><a class="dropdown-item text-center text-primary fw-semibold py-2" href="#">View All</a></li>
+
+                        @empty
+
+                        <li>
+                            <div class="dropdown-item py-3 text-center text-muted">
+                                No notifications
+                            </div>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider m-0">
+                        </li>
+                        @endforelse
+
+                        <li>
+                            <a class="dropdown-item text-center text-primary fw-semibold py-2"
+                                href="{{ route('notifications.index') }}">
+                                View All
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
@@ -101,6 +154,7 @@
     <!-- ===== MAIN WRAPPER ===== -->
     <div class="dashboard d-flex">
 
+        @if (!request()->is('notifications'))
         <!-- LEFT SIDEBAR -->
         <nav id="sidebar" class="sidebar bg-light border-end shadow-sm collapsed">
             <div class="sidebar-header p-3 border-bottom">
@@ -137,6 +191,7 @@
                 </li>
             </ul>
         </nav>
+        @endif
 
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
 

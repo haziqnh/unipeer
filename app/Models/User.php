@@ -66,4 +66,25 @@ class User extends Authenticatable
     {
         return $this->hasMany(LearningGoal::class);
     }
+
+    // Notifications belonging to the user
+    public function notifications()
+    {
+        return $this->belongsToMany(Notification::class, 'notification_user')
+                    ->withPivot('read_at')
+                    ->withTimestamps()
+                    ->using(\App\Models\NotificationUser::class);
+    }
+
+    // unread notifications
+    public function unreadNotifications()
+    {
+        return $this->notifications()->whereNull('notification_user.read_at');
+    }
+
+    //read notifications
+    public function readNotifications()
+    {
+        return $this->notifications()->whereNotNull('notification_user.read_at');
+    }
 }
