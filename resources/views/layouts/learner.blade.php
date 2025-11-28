@@ -8,7 +8,8 @@
 
     <!-- Your custom CSS (already includes Bootstrap + icons) -->
     <link rel="stylesheet" href="{{ asset('css/panel_styles.css') }}">
-
+    <link rel="stylesheet" href="{{ asset('css/dbaddon.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/tutorapplication.css') }}">
     @stack('styles')
 </head>
 
@@ -112,6 +113,24 @@
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <span class="material-icons me-2">book</span> <span class="nav-text">My Subjects</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Tutoring Sessions">
+                        <span class="material-icons me-2">event</span> <span class="nav-text">Tutoring Sessions</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('learner.tutorApplication') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"data-bs-placement="right" title="Become a Tutor">
+                        <span class="material-icons me-2">people</span> <span class="nav-text">Become a Tutor</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Feedback">
+                        <span class="material-icons me-2">chat</span> <span class="nav-text">Feedback</span>
                     </a>
                 </li>
 

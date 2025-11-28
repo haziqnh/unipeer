@@ -10,4 +10,15 @@ class LearnerController extends Controller
     {
         return view('learner.dashboard');
     }
+
+    public function tutorApplication()
+    {
+        return view('learner.tutorApplication');
+    }
+
+    public function tutorApplicationSuccess()
+    {
+    return view('learner.tutorApplicationSuccess');
+    }
+
 }
