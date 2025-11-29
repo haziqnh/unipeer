@@ -174,6 +174,12 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a href="{{ route('learner.tutorApplication') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"data-bs-placement="right" title="Become a Tutor">
+                        <span class="material-icons me-2">people</span> <span class="nav-text">Become a Tutor</span>
+                    </a>
+                </li>
+
                 <li class="nav-item mt-auto">
                     <a href="#"
                         class="nav-link text-danger d-flex align-items-center"
