@@ -1,5 +1,9 @@
 @extends('layouts.learner')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/tutorapplication.css') }}">
+@endpush
+
 @section('title', 'Learner tutor_applicationform')
 
 @section('content')
@@ -17,7 +21,7 @@
 
         <h3 class="mb-4 text-center text-box-bg">Personal Information</h3>
 
-        <form action="/submit-tutor-application" method="POST">
+        <form action="{{ route('tutorApplication.submit') }}" method="POST">
             @csrf
             <!-- Personal Info -->
             <div class="mb-3">

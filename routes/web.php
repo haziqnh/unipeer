@@ -28,7 +28,7 @@ Route::middleware('role:learner,tutor')->prefix('learner')->group(function () {
     ]);
     Route::get('/tutor-application', [TutorApplicationController::class, 'tutorApplication'])->name('learner.tutorApplication');
     Route::get('/tutor-application-success', [TutorApplicationController::class, 'tutorApplicationSuccess'])->name('learner.tutorApplicationSuccess');
-    Route::post('/submit-tutor-application', [TutorApplicationController::class, 'store'])->name('tutor.application.submit');
+    Route::post('/submit-tutor-application', [TutorApplicationController::class, 'store'])->name('tutorApplication.submit');
     // Route::get('/subjects', [LearnerController::class, 'subjects'])->name('learner.subjects');
     // Route::get('/feedback', [LearnerController::class, 'feedback'])->name('learner.feedback');
     // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
