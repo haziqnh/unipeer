@@ -5,6 +5,7 @@ use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Learner\TutorApplicationController;
 // use App\Http\Controllers\TutorController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,9 @@ Route::middleware('role:learner,tutor')->prefix('learner')->group(function () {
         'update',
         'destroy'
     ]);
+    Route::get('/tutor-application', [TutorApplicationController::class, 'tutorApplication'])->name('learner.tutorApplication');
+    Route::get('/tutor-application-success', [TutorApplicationController::class, 'tutorApplicationSuccess'])->name('learner.tutorApplicationSuccess');
+    Route::post('/submit-tutor-application', [TutorApplicationController::class, 'store'])->name('tutorApplication.submit');
     // Route::get('/subjects', [LearnerController::class, 'subjects'])->name('learner.subjects');
     // Route::get('/feedback', [LearnerController::class, 'feedback'])->name('learner.feedback');
     // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');

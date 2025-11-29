@@ -163,14 +163,21 @@
 
             <ul class="nav flex-column p-2">
                 <li class="nav-item">
-                    <a href="{{ route('learner.dashboard') }}" class="nav-link {{ request()->is('learner/dashboard') ? 'active' : '' }}">
+                    <a href="{{ route('learner.dashboard') }}" class="nav-link {{ request()->is('learner/dashboard') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip"
+                        data-bs-placement="right" title="Dashboard">
                         <span class="material-icons me-2">dashboard</span> <span class="nav-text">Dashboard</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="#" class="nav-link d-flex align-items-center">
                         <span class="material-icons me-2">book</span> <span class="nav-text">My Subjects</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('learner.tutorApplication') }}" class="nav-link {{ request()->is('learner/tutor-application') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Become a Tutor">
+                        <span class="material-icons me-2">people</span> <span class="nav-text">Become a Tutor</span>
                     </a>
                 </li>
 

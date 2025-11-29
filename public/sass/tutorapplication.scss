@@ -1,0 +1,15 @@
+// =============================================
+// UNIPEER DESIGN
+// =============================================
+
+$unikl-blue: #002147;
+$unikl-orange: #ff7f00;
+$white: #ffffff;
+
+.text-box-bg {
+    background: $unikl-blue;
+    padding: 12px;
+    border: 1px solid $unikl-blue;
+    border-radius: 6px;
+    color: $white;
+}
