@@ -38,8 +38,8 @@ class TutorApplication extends Model
 
     protected $casts = [
         'availability' => 'array',
-        'starting_year' => 'date',
-        'ending_year' => 'date',
+        'starting_year' => 'string', // Changed from date into string because only ymd is needed.
+        'ending_year' => 'string', // Changed from date into string because only ymd is needed.
         'has_experience' => 'boolean',
         'current_gpa' => 'double',
     ];

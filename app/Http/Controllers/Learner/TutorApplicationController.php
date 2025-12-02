@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Learner;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use App\Services\NotificationService;
 
 use App\Models\TutorApplication;
 
 class TutorApplicationController extends Controller
 {
-    public function store(Request $req)
+    public function store(Request $req, NotificationService $ns)
     {
         $req->validate([
             'fullName' => 'required',
@@ -59,6 +61,18 @@ class TutorApplicationController extends Controller
             'communication_skills' => $req->communicationSkills,
             'confidence_level' => $req->confidenceLevel,
         ]);
+
+        // Send notification to admins about new tutor application
+        $title = "New Tutor Application Submitted";
+        $body = "A new tutor application has been submitted by " . $req->fullName . ".";
+        $type = "tutor_application";
+
+        // Get All admin user IDs
+        $adminUserIds = User::whereHas('roles', function ($query) {
+            $query->whereIn('name', ['admin']);
+        })->pluck('id')->toArray();
+
+        $ns->sendToUsers($title, $body, $type, null, $adminUserIds);
 
         return redirect()->route('learner.tutorApplicationSuccess');
     }

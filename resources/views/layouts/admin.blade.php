@@ -79,7 +79,7 @@
                                         {{ $noti->title }}
                                     </div>
 
-                                    <small class="text-muted">
+                                    <small class="text-muted text-wrap">
                                         {{ $noti->body }}
                                     </small>
 
@@ -176,7 +176,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="{{ route('admin.tutor-applications.index') }}" class="nav-link {{ request()->is('admin/tutor-applications*') ? 'active' : '' }}">
                         <span class="material-icons me-2">person_add</span> <span class="nav-text">Tutor Application</span>
                     </a>
                 </li>

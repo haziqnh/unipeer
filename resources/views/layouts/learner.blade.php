@@ -79,7 +79,7 @@
                                         {{ $noti->title }}
                                     </div>
 
-                                    <small class="text-muted">
+                                    <small class="text-muted text-wrap">
                                         {{ $noti->body }}
                                     </small>
 
