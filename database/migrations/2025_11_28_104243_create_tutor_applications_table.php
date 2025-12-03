@@ -48,6 +48,7 @@ return new class extends Migration
             $table->string('communication_skills');
             $table->integer('confidence_level');
 
+            $table->string('status')->default('pending');
             $table->timestamps();
         });
     }

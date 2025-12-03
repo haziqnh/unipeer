@@ -43,6 +43,13 @@ Route::middleware('role:learner,tutor')->prefix('learner')->group(function () {
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', [AdminDashboard::class, 'dashboard'])->name('admin.dashboard');
     Route::resource('subjects', SubjectController::class);
+    Route::get('/tutor-applications', [App\Http\Controllers\Admin\TutorApplicationController::class, 'index'])->name('admin.tutor-applications.index');
+    Route::get('/tutor-applications/{id}', [App\Http\Controllers\Admin\TutorApplicationController::class, 'show'])
+        ->name('admin.tutor-applications.show');
+    Route::post('/tutor-applications/{id}/approve', [App\Http\Controllers\Admin\TutorApplicationController::class, 'approve'])
+        ->name('admin.tutor-applications.approve');
+    Route::post('/tutor-applications/{id}/reject', [App\Http\Controllers\Admin\TutorApplicationController::class, 'reject'])
+        ->name('admin.tutor-applications.reject');
 });
 
 

@@ -37,6 +37,14 @@ class Notification extends Model
                 'icon'  => 'person_add',
                 'color' => 'text-primary',
             ],
+            'tutor_application_approved' => [
+                'icon'  => 'check_box',
+                'color' => 'text-success',
+            ],
+            'tutor_application_rejected' => [
+                'icon'  => 'cancel',
+                'color' => 'text-danger',
+            ],
             'session_approved' => [
                 'icon'  => 'check_circle',
                 'color' => 'text-success',
