@@ -15,7 +15,7 @@
 
 
 <!-- Content (Tutor Application Form) -->
-<div class="container mt-4 ">
+<div class="container mt-4">
 <div class="row">
     <div class="col-md-8 col-lg-12"> <!-- This fixes the oversized form -->
 
@@ -80,8 +80,24 @@
             </div>
 
             <div class="mb-3">
-                <label for="subjects" class="form-label">Subjects to Tutor</label>
-                <input type="text" class="form-control" id="subjects" name="subjects" required>
+                <label class="form-label">Subjects to Tutor</label>
+
+            <div id="subjectsWrapper">
+            <div class="subject-group mb-2">
+                <select class="form-select" name="subjects[]" required>
+                    <option value="">Select a subject</option>
+                    @foreach($subjects as $subject)
+                        <option value="{{ $subject->name }}">
+                            {{ $subject->name }} ({{ $subject->code }})
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary mt-2" id="addSubjectBtn">
+            Add More Subject
+            </button>
             </div>
 
             <!-- Tutoring Experience -->
@@ -196,4 +212,20 @@
     </div>
 </div>
 </div>
+
+<script>
+document.getElementById('addSubjectBtn').addEventListener('click', function () {
+    const wrapper = document.getElementById('subjectsWrapper');
+
+    // Clone the first dropdown
+    const firstSelect = wrapper.querySelector('.subject-group');
+    const clone = firstSelect.cloneNode(true); 
+
+    // Clear any selected value
+    clone.querySelector('select').value = "";
+
+    // Append it
+    wrapper.appendChild(clone);
+});
+</script>
 @endsection
