@@ -170,7 +170,8 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="#" class="nav-link d-flex align-items-center">
+                    <a href="#" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"
+                        data-bs-placement="right" title="My Subjects">
                         <span class="material-icons me-2">book</span> <span class="nav-text">My Subjects</span>
                     </a>
                 </li>
