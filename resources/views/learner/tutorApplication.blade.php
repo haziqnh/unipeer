@@ -10,77 +10,77 @@
 <!-- Welcome Section -->
     <h2 class="mb-1">Tutor Application Form</h2>
     <p class="text-muted">
-        Your effort today can inspire someone’s success tomorrow.
+        Keep up the great work! Always remember this, "Nothing is impossible, unless you give up."
     </p>
 
 
 <!-- Content (Tutor Application Form) -->
 <div class="container mt-4">
 <div class="row">
-    <div class="col-md-8 col-lg-12">
-        <div class="card shadow-sm p-3 h-100">
-            <h3 class="mb-4 text-center text-box-bg">Personal Information</h3>
+    <div class="col-md-8 col-lg-12"> <!-- This fixes the oversized form -->
 
-            <form action="{{ route('tutorApplication.submit') }}" method="POST">
+        <h3 class="mb-4 text-center text-box-bg">Personal Information</h3>
+
+        <form action="{{ route('tutorApplication.submit') }}" method="POST">
             @csrf
             <!-- Personal Info -->
             <div class="mb-3">
-                <label for="fullName" class="form-label">Full Name<span class="text-danger">*</span></label>
+                <label for="fullName" class="form-label">Full Name *</label>
                 <input type="text" class="form-control" id="fullName" name="fullName" required>
             </div>
 
             <div class="mb-3">
-                <label for="email" class="form-label">Email Address<span class="text-danger">*</span></label>
+                <label for="email" class="form-label">Email Address *</label>
                 <input type="email" class="form-control" id="email" name="email" required>
             </div>
 
             <div class="mb-3">
-                <label for="address" class="form-label">Address<span class="text-danger">*</span></label>
+                <label for="address" class="form-label">Address *</label>
                 <input type="text" class="form-control" id="address" name="address" required>
             </div>
 
             <div class="mb-3">
-                <label for="phoneNumber" class="form-label">Phone Number<span class="text-danger">*</span></label>
-                <input type="number" class="form-control" id="phoneNumber" name="phoneNumber" required>
+                <label for="phoneNumber" class="form-label">Phone Number *</label>
+                <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" required>
             </div>
 
             <div class="mb-3">
-                <label for="icNumber" class="form-label">IC Number<span class="text-danger">*</span></label>
-                <input type="number" class="form-control" id="icNumber" name="icNumber" required>
+                <label for="icNumber" class="form-label">IC Number *</label>
+                <input type="text" class="form-control" id="icNumber" name="icNumber" required>
             </div>
 
             <!-- Education -->
             <h3 class="mt-5 mb-4 text-center text-box-bg">Educational Background</h3>
 
             <div class="mb-3">
-                <label for="course" class="form-label">Course<span class="text-danger">*</span></label>
+                <label for="course" class="form-label">Course *</label>
                 <input type="text" class="form-control" id="course" name="course" required>
             </div>
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label for="startingYear" class="form-label">Starting Year<span class="text-danger">*</span></label>
+                    <label for="startingYear" class="form-label">Starting Year *</label>
                     <input type="date" class="form-control" id="startingYear" name="startingYear" required>
                 </div>
 
                 <div class="col-md-6">
-                    <label for="endingYear" class="form-label">Ending Year<span class="text-danger">*</span></label>
+                    <label for="endingYear" class="form-label">Ending Year *</label>
                     <input type="date" class="form-control" id="endingYear" name="endingYear" required>
                 </div>
             </div>
 
             <div class="mb-3 mt-3">
-                <label for="currentGPA" class="form-label">Current GPA<span class="text-danger">*</span></label>
+                <label for="currentGPA" class="form-label">Current GPA *</label>
                 <input type="number" step="0.01" class="form-control" id="currentGPA" name="currentGPA" required>
             </div>
 
             <div class="mb-3">
-                <label for="studyDuration" class="form-label">Study Duration (in years)<span class="text-danger">*</span></label>
+                <label for="studyDuration" class="form-label">Study Duration (in years) *</label>
                 <input type="number" class="form-control" id="studyDuration" name="studyDuration" required>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Subjects to Tutor<span class="text-danger">*</span></label>
+                <label class="form-label">Subjects to Tutor *</label>
 
             <div id="subjectsWrapper">
             <div class="subject-group mb-2">
@@ -95,130 +95,120 @@
             </div>
             </div>
 
-            <button type="button" class="btn btn-primary mt-2" id="addSubjectBtn">
+            <button type="button" class="btn btn-secondary mt-2" id="addSubjectBtn">
             Add More Subject
             </button>
             </div>
 
             <!-- Tutoring Experience -->
-            <h3 class="mt-5 mb-4 text-center text-box-bg">Tutoring Experience</h3>
+    <h3 class="mt-5 mb-4 text-center text-box-bg">Tutoring Experience</h3>
 
-            <div class="mb-3">
-                <label class="form-label">Have you been a tutor before?<span class="text-danger">*</span></label><br>
-                <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="tutorBefore" id="tutorYes" value="Yes" required>
-                <label class="form-check-label" for="tutorYes">Yes</label>
+    <div class="mb-3">
+        <label class="form-label">Have you been a tutor before? *</label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tutorBefore" id="tutorYes" value="Yes" required>
+            <label class="form-check-label" for="tutorYes">Yes</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="tutorBefore" id="tutorNo" value="No">
+            <label class="form-check-label" for="tutorNo">No</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="subjectsTaught" class="form-label">Subjects Taught (if yes)</label>
+        <input type="text" class="form-control" id="subjectsTaught" name="subjectsTaught">
+    </div>
+
+    <div class="mb-3">
+        <label for="teachingDuration" class="form-label">Duration (e.g., 1 semester)</label>
+        <input type="text" class="form-control" id="teachingDuration" name="teachingDuration">
+    </div>
+
+    <div class="mb-3">
+        <label for="teachingType" class="form-label">Type of Tutoring</label>
+        <select class="form-select" id="teachingType" name="teachingType">
+            <option value="">Select</option>
+            <option value="Peer Tutoring">Peer Tutoring</option>
+            <option value="Private Tutoring">Private Tutoring</option>
+            <option value="Mentoring">Mentoring</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <!-- Availability -->
+    <h3 class="mt-5 mb-4 text-center text-box-bg">Availability</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Weekly Availability</label>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="mon" name="availability[]" value="Monday">
+                    <label class="form-check-label" for="mon">Monday</label>
                 </div>
-                <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="tutorBefore" id="tutorNo" value="No">
-                <label class="form-check-label" for="tutorNo">No</label>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="tue" name="availability[]" value="Tuesday">
+                    <label class="form-check-label" for="tue">Tuesday</label>
                 </div>
-            </div>
-
-            <div id="experienceFields" style="display: none;">
-                <div class="mb-3">
-                <label for="subjectsTaught" class="form-label">Subjects Taught (if yes)<span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="subjectsTaught" name="subjectsTaught" required>
-                </div>
-
-                <div class="mb-3">
-                <label for="teachingDuration" class="form-label">Duration (e.g., 1 semester)<span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="teachingDuration" name="teachingDuration" required>
-                </div>
-
-                <div class="mb-3">
-                <label for="teachingType" class="form-label">Type of Tutoring<span class="text-danger">*</span></label>
-                <select class="form-select" id="teachingType" name="teachingType" required>
-                    <option value="">Select</option>
-                    <option value="Peer Tutoring">Peer Tutoring</option>
-                    <option value="Private Tutoring">Private Tutoring</option>
-                    <option value="Mentoring">Mentoring</option>
-                    <option value="Other">Other</option>
-                </select>
-                </div>
-            </div>
-
-            <!-- Availability -->
-            <h3 class="mt-5 mb-4 text-center text-box-bg">Availability</h3>
-
-            <div class="mb-3">
-            <label class="form-label">Weekly Availability<span class="text-danger">*</span></label>
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="mon" name="availability[]" value="Monday" >
-                        <label class="form-check-label" for="mon">Monday</label>
-                        </div>
-                        <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="tue" name="availability[]" value="Tuesday" >
-                        <label class="form-check-label" for="tue">Tuesday</label>
-                        </div>
-                        <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="wed" name="availability[]" value="Wednesday" >
-                        <label class="form-check-label" for="wed">Wednesday</label>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="thu" name="availability[]" value="Thursday" >
-                        <label class="form-check-label" for="thu">Thursday</label>
-                        </div>
-                        <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="fri" name="availability[]" value="Friday" >
-                        <label class="form-check-label" for="fri">Friday</label>
-                        </div>
-                        <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="sat" name="availability[]" value="Saturday" >
-                        <label class="form-check-label" for="sat">Saturday</label>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="sun" name="availability[]" value="Sunday" >
-                        <label class="form-check-label" for="sun">Sunday</label>
-                        </div>
-                    </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="wed" name="availability[]" value="Wednesday">
+                    <label class="form-check-label" for="wed">Wednesday</label>
                 </div>
             </div>
 
-            <div class="mb-3">
-            <label for="maxLearners" class="form-label">Maximum number of learners you can handle<span class="text-danger">*</span></label>
-            <select class="form-select" id="maxLearners" name="maxLearners" required>
-                <option value="">Select</option>
-                <option value="1">1 learner</option>
-                <option value="2">2 learners</option>
-                <option value="3">3 learners</option>
-                <option value="5">5 learners</option>
-            </select>
+            <div class="col-md-6">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="thu" name="availability[]" value="Thursday">
+                    <label class="form-check-label" for="thu">Thursday</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="fri" name="availability[]" value="Friday">
+                    <label class="form-check-label" for="fri">Friday</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="sat" name="availability[]" value="Saturday">
+                    <label class="form-check-label" for="sat">Saturday</label>
+                </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Motivation & Soft Skills -->
-            <h3 class="mt-5 mb-4 text-center text-box-bg">Motivation & Soft Skills</h3>
+    <div class="mb-3">
+        <label for="maxLearners" class="form-label">Maximum number of learners you can handle</label>
+        <select class="form-select" id="maxLearners" name="maxLearners">
+            <option value="1">1 learner</option>
+            <option value="2">2 learners</option>
+            <option value="3">3 learners</option>
+            <option value="5">5 learners</option>
+        </select>
+    </div>
 
-            <div class="mb-3">
-            <label for="motivation" class="form-label">Why do you want to become a tutor?<span class="text-danger">*</span></label>
-            <textarea class="form-control" id="motivation" name="motivation" rows="3" required></textarea>
-            </div>
+    <!-- Motivation & Soft Skills -->
+    <h3 class="mt-5 mb-4 text-center text-box-bg">Motivation & Soft Skills</h3>
 
-            <div class="mb-3">
-            <label for="communicationSkills" class="form-label">How would you describe your communication skills?<span class="text-danger">*</span></label>
-            <select class="form-select" id="communicationSkills" name="communicationSkills" required>
-                <option value="Excellent">Excellent</option>
-                <option value="Good">Good</option>
-                <option value="Fair">Fair</option>
-            </select>
-            </div>
+    <div class="mb-3">
+        <label for="motivation" class="form-label">Why do you want to become a tutor? *</label>
+        <textarea class="form-control" id="motivation" name="motivation" rows="3" required></textarea>
+    </div>
 
-            <div class="mb-3">
-            <label for="confidenceLevel" class="form-label">Rate your confidence in teaching the selected subjects (1–5)<span class="text-danger">*</span></label>
-            <input type="number" min="1" max="5" class="form-control" id="confidenceLevel" name="confidenceLevel" required>
-            </div>
+    <div class="mb-3">
+        <label for="communicationSkills" class="form-label">How would you describe your communication skills? *</label>
+        <select class="form-select" id="communicationSkills" name="communicationSkills" required>
+            <option value="Excellent">Excellent</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="confidenceLevel" class="form-label">Rate your confidence in teaching the selected subjects (1–5) *</label>
+        <input type="number" min="1" max="5" class="form-control" id="confidenceLevel" name="confidenceLevel" required>
+    </div>
 
             <button type="submit" class="btn btn-primary w-15">Submit Application</button>
-            </form>
-        </div>
+        </form>
+
     </div>
 </div>
 </div>
@@ -237,25 +227,5 @@ document.getElementById('addSubjectBtn').addEventListener('click', function () {
     // Append it
     wrapper.appendChild(clone);
 });
-
-// Show/hide tutoring experience fields
-const tutorYes = document.getElementById('tutorYes');
-const tutorNo = document.getElementById('tutorNo');
-const experienceFields = document.getElementById('experienceFields');
-
-tutorYes.addEventListener('change', () => {
-    experienceFields.style.display = 'block';
-    document.getElementById('subjectsTaught').required = true;
-    document.getElementById('teachingDuration').required = true;
-    document.getElementById('teachingType').required = true;
-});
-
-tutorNo.addEventListener('change', () => {
-    experienceFields.style.display = 'none';
-    document.getElementById('subjectsTaught').required = false;
-    document.getElementById('teachingDuration').required = false;
-    document.getElementById('teachingType').required = false;
-});
-
 </script>
 @endsection
