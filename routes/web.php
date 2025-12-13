@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
@@ -18,9 +18,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::get('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
+    Route::get('/settings/account', [ProfileController::class, 'account'])->name('settings.account');
+    Route::put('/settings/account', [ProfileController::class, 'updateAccount'])->name('settings.account.update');
+    Route::get('/settings/password', [\App\Http\Controllers\Settings\PasswordController::class, 'edit'])->name('settings.password');
+    Route::put('/settings/password', [\App\Http\Controllers\Settings\PasswordController::class, 'update'])->name('settings.password.update');
+    Route::post('/switch-role', [\App\Http\Controllers\RoleSwitchController::class, 'switch'])->name('switch.role');
 });
 
-Route::middleware('role:learner,tutor')->prefix('learner')->group(function () {
+Route::middleware(['role:learner,tutor', 'profile.complete'])->prefix('learner')->group(function () {
     Route::get('/dashboard', [LearnerDashboard::class, 'index'])->name('learner.dashboard');
     Route::resource('learning-goals', \App\Http\Controllers\Learner\LearningGoalController::class)->only([
         'store',
@@ -35,10 +40,10 @@ Route::middleware('role:learner,tutor')->prefix('learner')->group(function () {
     // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
 });
 
-Route::middleware('role:tutor')
+Route::middleware(['role:tutor', 'profile.complete'])
      ->prefix('tutor')
      ->group(function () {
-         Route::get('/dashboard', [TutorDashboard::class, 'index']);
+         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('tutor.dashboard');
      });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {

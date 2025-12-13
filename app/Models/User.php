@@ -87,4 +87,9 @@ class User extends Authenticatable
     {
         return $this->notifications()->whereNotNull('notification_user.read_at');
     }
+
+    public function profile()
+    {
+        return $this->hasOne(UserProfile::class);
+    }
 }
