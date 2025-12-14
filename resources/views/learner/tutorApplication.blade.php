@@ -25,27 +25,27 @@
             @csrf
             <!-- Personal Info -->
             <div class="mb-3">
-                <label for="fullName" class="form-label">Full Name<span class="text-danger">*</span></label>
+                <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="fullName" name="fullName" required>
             </div>
 
             <div class="mb-3">
-                <label for="email" class="form-label">Email Address<span class="text-danger">*</span></label>
+                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
                 <input type="email" class="form-control" id="email" name="email" required>
             </div>
 
             <div class="mb-3">
-                <label for="address" class="form-label">Address<span class="text-danger">*</span></label>
+                <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="address" name="address" required>
             </div>
 
             <div class="mb-3">
-                <label for="phoneNumber" class="form-label">Phone Number<span class="text-danger">*</span></label>
+                <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
                 <input type="number" class="form-control" id="phoneNumber" name="phoneNumber" required>
             </div>
 
             <div class="mb-3">
-                <label for="icNumber" class="form-label">IC Number<span class="text-danger">*</span></label>
+                <label for="icNumber" class="form-label">IC Number <span class="text-danger">*</span></label>
                 <input type="number" class="form-control" id="icNumber" name="icNumber" required>
             </div>
 
@@ -53,34 +53,34 @@
             <h3 class="mt-5 mb-4 text-center text-box-bg">Educational Background</h3>
 
             <div class="mb-3">
-                <label for="course" class="form-label">Course<span class="text-danger">*</span></label>
+                <label for="course" class="form-label">Course <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="course" name="course" required>
             </div>
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label for="startingYear" class="form-label">Starting Year<span class="text-danger">*</span></label>
+                    <label for="startingYear" class="form-label">Starting Year <span class="text-danger">*</span></label>
                     <input type="date" class="form-control" id="startingYear" name="startingYear" required>
                 </div>
 
                 <div class="col-md-6">
-                    <label for="endingYear" class="form-label">Ending Year<span class="text-danger">*</span></label>
+                    <label for="endingYear" class="form-label">Ending Year <span class="text-danger">*</span></label>
                     <input type="date" class="form-control" id="endingYear" name="endingYear" required>
                 </div>
             </div>
 
             <div class="mb-3 mt-3">
-                <label for="currentGPA" class="form-label">Current GPA<span class="text-danger">*</span></label>
+                <label for="currentGPA" class="form-label">Current GPA <span class="text-danger">*</span></label>
                 <input type="number" step="0.01" class="form-control" id="currentGPA" name="currentGPA" required>
             </div>
 
             <div class="mb-3">
-                <label for="studyDuration" class="form-label">Study Duration (in years)<span class="text-danger">*</span></label>
+                <label for="studyDuration" class="form-label">Study Duration (in years) <span class="text-danger">*</span></label>
                 <input type="number" class="form-control" id="studyDuration" name="studyDuration" required>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Subjects to Tutor<span class="text-danger">*</span></label>
+                <label class="form-label">Subjects to Tutor <span class="text-danger">*</span></label>
 
             <div id="subjectsWrapper">
             <div class="subject-group mb-2">
@@ -104,7 +104,7 @@
             <h3 class="mt-5 mb-4 text-center text-box-bg">Tutoring Experience</h3>
 
             <div class="mb-3">
-                <label class="form-label">Have you been a tutor before?<span class="text-danger">*</span></label><br>
+                <label class="form-label">Have you been a tutor before? <span class="text-danger">*</span></label><br>
                 <div class="form-check form-check-inline">
                 <input class="form-check-input" type="radio" name="tutorBefore" id="tutorYes" value="Yes" required>
                 <label class="form-check-label" for="tutorYes">Yes</label>
@@ -117,17 +117,17 @@
 
             <div id="experienceFields" style="display: none;">
                 <div class="mb-3">
-                <label for="subjectsTaught" class="form-label">Subjects Taught (if yes)<span class="text-danger">*</span></label>
+                <label for="subjectsTaught" class="form-label">Subjects Taught (if yes) <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="subjectsTaught" name="subjectsTaught" required>
                 </div>
 
                 <div class="mb-3">
-                <label for="teachingDuration" class="form-label">Duration (e.g., 1 semester)<span class="text-danger">*</span></label>
+                <label for="teachingDuration" class="form-label">Duration (e.g., 1 semester) <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="teachingDuration" name="teachingDuration" required>
                 </div>
 
                 <div class="mb-3">
-                <label for="teachingType" class="form-label">Type of Tutoring<span class="text-danger">*</span></label>
+                <label for="teachingType" class="form-label">Type of Tutoring <span class="text-danger">*</span></label>
                 <select class="form-select" id="teachingType" name="teachingType" required>
                     <option value="">Select</option>
                     <option value="Peer Tutoring">Peer Tutoring</option>
@@ -142,7 +142,7 @@
             <h3 class="mt-5 mb-4 text-center text-box-bg">Availability</h3>
 
             <div class="mb-3">
-            <label class="form-label">Weekly Availability<span class="text-danger">*</span></label>
+            <label class="form-label">Weekly Availability <span class="text-danger">*</span></label>
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-check">
@@ -184,7 +184,7 @@
             </div>
 
             <div class="mb-3">
-            <label for="maxLearners" class="form-label">Maximum number of learners you can handle<span class="text-danger">*</span></label>
+            <label for="maxLearners" class="form-label">Maximum number of learners you can handle <span class="text-danger">*</span></label>
             <select class="form-select" id="maxLearners" name="maxLearners" required>
                 <option value="">Select</option>
                 <option value="1">1 learner</option>
@@ -198,12 +198,12 @@
             <h3 class="mt-5 mb-4 text-center text-box-bg">Motivation & Soft Skills</h3>
 
             <div class="mb-3">
-            <label for="motivation" class="form-label">Why do you want to become a tutor?<span class="text-danger">*</span></label>
+            <label for="motivation" class="form-label">Why do you want to become a tutor? <span class="text-danger">*</span></label>
             <textarea class="form-control" id="motivation" name="motivation" rows="3" required></textarea>
             </div>
 
             <div class="mb-3">
-            <label for="communicationSkills" class="form-label">How would you describe your communication skills?<span class="text-danger">*</span></label>
+            <label for="communicationSkills" class="form-label">How would you describe your communication skills? <span class="text-danger">*</span></label>
             <select class="form-select" id="communicationSkills" name="communicationSkills" required>
                 <option value="Excellent">Excellent</option>
                 <option value="Good">Good</option>
@@ -212,7 +212,7 @@
             </div>
 
             <div class="mb-3">
-            <label for="confidenceLevel" class="form-label">Rate your confidence in teaching the selected subjects (1–5)<span class="text-danger">*</span></label>
+            <label for="confidenceLevel" class="form-label">Rate your confidence in teaching the selected subjects (1–5) <span class="text-danger">*</span></label>
             <input type="number" min="1" max="5" class="form-control" id="confidenceLevel" name="confidenceLevel" required>
             </div>
 
