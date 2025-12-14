@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Services\NotificationService;
+use App\Models\Subject;
 
 use App\Models\TutorApplication;
 
@@ -25,7 +26,7 @@ class TutorApplicationController extends Controller
             'endingYear' => 'required|date',
             'currentGPA' => 'required|numeric',
             'studyDuration' => 'required|numeric',
-            'subjects' => 'required',
+            'subjects' => 'required|array',
             'tutorBefore' => 'required',
             'motivation' => 'required',
             'communicationSkills' => 'required',
@@ -79,7 +80,8 @@ class TutorApplicationController extends Controller
 
     public function tutorApplication()
     {
-        return view('learner.tutorApplication');
+        $subjects = Subject::all();
+        return view('learner.tutorApplication', compact('subjects'));
     }
 
     public function tutorApplicationSuccess()

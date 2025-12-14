@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Learner\TutorApplicationController;
@@ -34,11 +35,11 @@ Route::middleware('role:learner,tutor')->prefix('learner')->group(function () {
     // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
 });
 
-// Route::middleware('role:tutor')
-//     ->prefix('tutor')
-//     ->group(function () {
-//         Route::get('/dashboard', [TutorController::class, 'index']);
-//     });
+Route::middleware('role:tutor')
+     ->prefix('tutor')
+     ->group(function () {
+         Route::get('/dashboard', [TutorDashboard::class, 'index']);
+     });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', [AdminDashboard::class, 'dashboard'])->name('admin.dashboard');
