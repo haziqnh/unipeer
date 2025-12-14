@@ -32,15 +32,18 @@ class AuthenticatedSessionController extends Controller
 
         // Admin redirect
         if ($user->hasRole('admin')) {
+            session(['active_role' => 'admin']);
             return redirect()->intended('/admin/dashboard');
         }
 
         // Tutor redirect
         if ($user->hasRole('tutor')) {
+            session(['active_role' => 'tutor']);
             return redirect()->intended('/tutor/dashboard');
         }
 
         // Default = learner dashboard
+        session(['active_role' => 'learner']);
         return redirect()->intended('/learner/dashboard');
 
     }

@@ -1,4 +1,4 @@
-@extends('layouts.learner')
+@extends('layouts.app')
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/dbaddon.css') }}">
@@ -9,7 +9,7 @@
 @section('content')
 <!-- ===== Welcome Section ===== -->
 <div class="mb-4">
-    <h2 class="mb-1">Welcome, {Name}!</h2>
+    <h2 class="mb-1">Welcome, {{ Auth::user()->profile->full_name }}!</h2>
     <p class="text-muted">Keep up the great work! Always remember this, "Nothing is impossible, unless you give up."
     </p>
 </div>

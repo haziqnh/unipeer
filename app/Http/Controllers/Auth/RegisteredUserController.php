@@ -41,11 +41,13 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        $user->roles()->attach(1); // Assign 'learner' role by default
-
         event(new Registered($user));
 
+        $user->roles()->attach(1); // Assign 'learner' role by default
+        $user->profile()->create([]); // Create an empty user profile
+
         Auth::login($user);
+        session(['active_role' => 'learner']);
 
         return redirect()->intended('/learner/dashboard'); // Redirect to learner dashboard
     }

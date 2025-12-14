@@ -1,12 +1,9 @@
-@extends('layouts.learner')
+@extends('layouts.app')
+
+@section('title', 'Your Notifications')
 
 @section('content')
 <div class="container py-4">
-
-    {{-- Back Button --}}
-    <a href="javascript:window.history.back();" class="btn btn-outline-secondary mb-3">
-        ← Back
-    </a>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3 class="mb-0">Your Notifications</h3>

@@ -21,7 +21,7 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['layouts.learner', 'layouts.admin'], function ($view) {
+        View::composer(['layouts.app'], function ($view) {
             if (Auth::check()) {
 
                 $user = Auth::user();

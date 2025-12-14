@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         //Register middleware aliases for routes
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'profile.complete' => \App\Http\Middleware\EnsureProfileIsComplete::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

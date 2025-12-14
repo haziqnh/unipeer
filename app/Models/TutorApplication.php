@@ -37,6 +37,7 @@ class TutorApplication extends Model
     ];
 
     protected $casts = [
+        'subjects' => 'array',
         'availability' => 'array',
         'starting_year' => 'string', // Changed from date into string because only ymd is needed.
         'ending_year' => 'string', // Changed from date into string because only ymd is needed.

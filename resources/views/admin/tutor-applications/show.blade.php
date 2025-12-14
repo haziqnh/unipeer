@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Tutor Applications')
 
@@ -66,7 +66,7 @@
 
         <div class="mb-4">
             <p class="mb-1 text-muted">Subjects Requested to Teach</p>
-            @foreach (explode(',', $app->subjects) as $subject)
+            @foreach ($app->subjects as $subject)
             <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 me-1">
                 {{ trim($subject) }}
             </span>

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Tutor Applications')
 
@@ -55,7 +55,7 @@
                                         <td>{{ number_format($app->current_gpa, 2) }}</td>
 
                                         <td>
-                                            @foreach (explode(',', $app->subjects) as $subject)
+                                            @foreach ($app->subjects as $subject)
                                                 <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">
                                                     {{ trim($subject) }}
                                                 </span>
@@ -144,7 +144,7 @@
                                         <td>{{ number_format($app->current_gpa, 2) }}</td>
 
                                         <td>
-                                            @foreach (explode(',', $app->subjects) as $subject)
+                                            @foreach ($app->subjects as $subject)
                                                 <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">
                                                     {{ trim($subject) }}
                                                 </span>
@@ -231,7 +231,7 @@
                                         <td>{{ number_format($app->current_gpa, 2) }}</td>
 
                                         <td>
-                                            @foreach (explode(',', $app->subjects) as $subject)
+                                            @foreach ($app->subjects as $subject)
                                                 <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">
                                                     {{ trim($subject) }}
                                                 </span>
