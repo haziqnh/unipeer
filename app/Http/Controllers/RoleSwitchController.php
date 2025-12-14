@@ -15,9 +15,8 @@ class RoleSwitchController extends Controller
 
         $role = $request->input('role');
 
-        // Check if the user has the requested role
         $user = Auth::user();
-
+        // Check if the user has the requested role
         if (!$user->hasRole($role)) {
             return redirect()->back()->withErrors(['role' => 'You do not have the selected role.']);
         }
