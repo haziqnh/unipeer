@@ -7,6 +7,12 @@ use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Learner\TutorApplicationController;
+use App\Http\Controllers\Learner\MySubjectsController;
+use App\Http\Controllers\Learner\FeedbackController;
+use App\Http\Controllers\Learner\TutorController;
+use App\Http\Controllers\Learner\RequestController;
+use App\Http\Controllers\Learner\SessionController;
+// use App\Http\Controllers\TutorController;
 // use App\Http\Controllers\TutorController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +41,12 @@ Route::middleware(['role:learner,tutor', 'profile.complete'])->prefix('learner')
     Route::get('/tutor-application', [TutorApplicationController::class, 'tutorApplication'])->name('learner.tutorApplication');
     Route::get('/tutor-application-success', [TutorApplicationController::class, 'tutorApplicationSuccess'])->name('learner.tutorApplicationSuccess');
     Route::post('/submit-tutor-application', [TutorApplicationController::class, 'store'])->name('tutorApplication.submit');
+    Route::get('/my-subjects', [MySubjectsController::class, 'mySubjects'])->name('learner.mySubjects');
+    Route::get('/feedback', [FeedbackController::class, 'create'])->name('learner.feedback');
+    Route::post('/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
+    Route::get('/learner/find-tutor', [TutorController::class, 'index'])->name('learner.findTutor');
+    Route::get('/learner/my-requests', [App\Http\Controllers\Learner\RequestController::class, 'index'])->name('learner.myRequests');
+    Route::get('/learner/my-sessions', [App\Http\Controllers\Learner\SessionController::class, 'index'])->name('learner.mySessions');
     // Route::get('/subjects', [LearnerController::class, 'subjects'])->name('learner.subjects');
     // Route::get('/feedback', [LearnerController::class, 'feedback'])->name('learner.feedback');
     // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
