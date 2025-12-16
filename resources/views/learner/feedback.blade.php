@@ -24,15 +24,15 @@
 
                         <!-- Tutor Selection -->
                         <div class="mb-3">
-                            <label for="tutor_id" class="form-label d-flex align-items-center gap-2">
+                            <label for="tutorsName" class="form-label d-flex align-items-center gap-2">
                                 <span class="material-icons">person</span>
                                 Select Tutor
                             </label>
-                            <select class="form-select" id="tutor_id" name="tutor_id" required>
+                            <select class="form-select" id="tutorsName" name="tutorsName" required>
                                 <option value="" disabled selected>Choose a tutor</option>
-                                @foreach ($tutors as $tutor)
-                                    <option value="{{ $tutor->id }}">
-                                        {{ $tutor->id }}
+                                @foreach ($tutorsName as $tutorName)
+                                    <option value="{{ $tutorName->full_name }}">
+                                        {{ $tutorName->full_name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -63,10 +63,10 @@
 
                         <!-- Comments -->
                         <div class="mb-4">
-                            <label for="comment" class="form-label">Comments</label>
+                            <label for="comments" class="form-label">Comments</label>
                             <textarea class="form-control"
-                                      id="comment"
-                                      name="comment"
+                                      id="comments"
+                                      name="comments"
                                       rows="4"
                                       placeholder="Share your experience with this tutor..."
                                       required></textarea>
