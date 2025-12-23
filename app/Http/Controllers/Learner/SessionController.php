@@ -3,49 +3,56 @@
 namespace App\Http\Controllers\Learner;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
+use DB;
 
 class SessionController extends Controller
 {
     public function index()
     {
-        $upcomingSessions = [
-            [
-                'tutor' => 'Ahmad Nusral Danial',
-                'subject' => 'Mathematics',
-                'date' => '2025-12-15',
-                'time' => '10:00 AM - 11:00 AM',
-                'location' => 'Library Room 3',
-                'status' => 'Accepted',
-            ],
-            [
-                'tutor' => 'Nurul Aina',
-                'subject' => 'Physics',
-                'date' => '2025-12-16',
-                'time' => '2:00 PM - 3:00 PM',
-                'location' => 'Lab 2',
-                'status' => 'Cancelled',
-            ],
-        ];
+        $userId = Auth::id();
+        $today = Carbon::today();
 
-        $pastSessions = [
-            [
-                'tutor' => 'Faris Hadi',
-                'subject' => 'Chemistry',
-                'date' => '2025-12-10',
-                'time' => '1:00 PM - 2:00 PM',
-                'location' => 'Lab 1',
-                'status' => 'Completed',
-            ],
-            [
-                'tutor' => 'Aisyah Putri',
-                'subject' => 'English',
-                'date' => '2025-12-08',
-                'time' => '3:00 PM - 4:00 PM',
-                'location' => 'Room 7',
-                'status' => 'Missed',
-            ],
-        ];
+        // Upcoming sessions
+        $upcomingSessions = DB::table('learning_sessions')
+            ->where('learner_id', $userId)
+            ->whereDate('date', '>=', $today)
+            ->whereIn('status', ['approved', 'cancelled'])
+            ->orderBy('date')
+            ->get()
+            ->map(function ($session) {
+                return [
+                    'tutor' => $session->tutor_full_name,
+                    'subject' => $session->subject,
+                    'date' => $session->date,
+                    'time' => date('h:i A', strtotime($session->starting_time)) .
+                              ' - ' .
+                              date('h:i A', strtotime($session->ending_time)),
+                    'location' => $session->location ?? 'Not specified',
+                    'status' => ucfirst($session->status),
+                ];
+            });
+
+        // Past sessions
+        $pastSessions = DB::table('learning_sessions')
+            ->where('learner_id', $userId)
+            ->whereDate('date', '<', $today)
+            ->whereIn('status', ['completed', 'missed', 'cancelled'])
+            ->orderByDesc('date')
+            ->get()
+            ->map(function ($session) {
+                return [
+                    'tutor' => $session->tutor_full_name,
+                    'subject' => $session->subject,
+                    'date' => $session->date,
+                    'time' => date('h:i A', strtotime($session->starting_time)) .
+                              ' - ' .
+                              date('h:i A', strtotime($session->ending_time)),
+                    'location' => $session->location ?? 'Not specified',
+                    'status' => ucfirst($session->status),
+                ];
+            });
 
         return view('learner.mySessions', compact('upcomingSessions', 'pastSessions'));
     }

@@ -13,6 +13,20 @@
     </li>
 
     <li class="nav-item">
+                    <a href="{{ route('tutor.myRequests') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"
+                        data-bs-placement="right" title="My Request">
+                        <span class="material-icons me-2">how_to_vote</span> <span class="nav-text">My Request</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('tutor.mySessions') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"
+                        data-bs-placement="right" title="My Sessions">
+                        <span class="material-icons me-2">auto_stories</span> <span class="nav-text">My Sessions</span>
+                    </a>
+                </li>
+
+    <li class="nav-item">
         <a href="{{ route('learner.tutorApplication') }}" class="nav-link {{ request()->is('learner/tutor-application') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Become a Tutor">
             <span class="material-icons me-2">people</span> <span class="nav-text">Become a Tutor</span>
         </a>

@@ -7,29 +7,25 @@
     </li>
 
     <li class="nav-item">
-                    <a href="{{ route('learner.findTutor') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"
-                        data-bs-placement="right" title="Find a Tutor">
+                    <a href="{{ route('learner.findTutor') }}" class="nav-link {{ request()->is('learner/find-tutor') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Find a Tutor">
                         <span class="material-icons me-2">person_add_alt</span> <span class="nav-text">Find a Tutor</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('learner.myRequests') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"
-                        data-bs-placement="right" title="My Request">
+                    <a href="{{ route('learner.myRequests') }}" class="nav-link {{ request()->is('learner/myRequests') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="My Requests">
                         <span class="material-icons me-2">how_to_vote</span> <span class="nav-text">My Request</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('learner.mySessions') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"
-                        data-bs-placement="right" title="My Sessions">
+                    <a href="{{ route('learner.mySessions') }}" class="nav-link {{ request()->is('learner/my-sessions') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="My Sessions">
                         <span class="material-icons me-2">auto_stories</span> <span class="nav-text">My Sessions</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('learner.mySubjects') }}" class="nav-link {{ request()->is('learner/my-subjects') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip"
-                        data-bs-placement="right" title="My Subjects">
+                    <a href="{{ route('learner.mySubjects') }}" class="nav-link {{ request()->is('learner/my-subjects') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="My Subjects">
                         <span class="material-icons me-2">book</span> <span class="nav-text">My Subjects</span>
                     </a>
                 </li>
@@ -41,8 +37,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('learner.feedback') }}" class="nav-link d-flex align-items-center" data-bs-toggle="tooltip"
-                        data-bs-placement="right" title="Feedback & Rating">
+                    <a href="{{ route('learner.feedback') }}" class="nav-link {{ request()->is('learner/feedback') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Feedback & Rating">
                         <span class="material-icons me-2">rate_review</span> <span class="nav-text">Feedback & Rating</span>
                     </a>
                 </li>

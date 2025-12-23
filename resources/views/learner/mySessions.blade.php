@@ -15,7 +15,7 @@
         <div class="col-md-6 mb-4">
             <div class="card shadow-sm rounded-3">
                 <div class="card-header text-white fw-semibold justify-content-between text-center 
-                @if($session['status'] == 'Accepted') bg-primary  
+                @if($session['status'] == 'Approved') bg-primary  
                 @else bg-danger @endif">
                     <div class="d-flex align-items-center" style="font-size: 20px;">
                     {{ $session['tutor'] }}
@@ -25,10 +25,14 @@
                     <p class="text-muted mb-1">Subject: {{ $session['subject'] }}</p>
                     <p class="mb-1">Date: {{ $session['date'] }} | Time: {{ $session['time'] }}</p>
                     <p class="mb-2">Location: {{ $session['location'] }}</p>
-                    <span class="badge 
-                        @if($session['status'] == 'Accepted') bg-primary
-                        @elseif($session['status'] == 'Pending') bg-warning text-dark
-                        @else bg-danger @endif">{{ $session['status'] }}</span>
+                    <p>
+                        Status:
+                        @if($session['status'] === 'Approved')
+                            <span class="badge bg-primary">Accepted</span>
+                        @elseif($session['status'] === 'Cancelled')
+                            <span class="badge bg-danger">Cancelled</span>
+                        @endif
+                    </p>
                 </div>
             </div>
         </div>
@@ -42,7 +46,8 @@
         <div class="col-md-6 mb-4">
             <div class="card shadow-sm rounded-3 ">
                 <div class="card-header text-white fw-semibold justify-content-between text-center 
-                @if($session['status'] == 'Completed') bg-primary  
+                @if($session['status'] == 'Completed') bg-primary 
+                @elseif($session['status'] == 'Missed') bg-secondary 
                 @else bg-danger @endif">
                     <div class="d-flex align-items-center" style="font-size: 20px;">
                     {{ $session['tutor'] }}
@@ -52,9 +57,16 @@
                     <p class="text-muted mb-1">Subject: {{ $session['subject'] }}</p>
                     <p class="mb-1">Date: {{ $session['date'] }} | Time: {{ $session['time'] }}</p>
                     <p class="mb-2">Location: {{ $session['location'] }}</p>
-                    <span class="badge
-                        @if($session['status'] == 'Completed') bg-primary
-                        @else bg-danger @endif">{{ $session['status'] }}</span>
+                    <p>
+                        Status:
+                        @if($session['status'] === 'Completed')
+                            <span class="badge bg-primary">Completed</span>
+                        @elseif($session['status'] === 'Cancelled')
+                            <span class="badge bg-danger">Cancelled</span>
+                        @elseif($session['status'] === 'Missed')
+                            <span class="badge bg-secondary">Missed</span>
+                        @endif
+                    </p>
                 </div>
             </div>
         </div>

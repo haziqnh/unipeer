@@ -44,4 +44,13 @@ class TutorApplication extends Model
         'has_experience' => 'boolean',
         'current_gpa' => 'double',
     ];
+
+    /*public function name()
+    {
+        return $this->hasMany(
+            LearnerFeedback::class,
+            'tutorsName',   // column in learner_feedback
+            'full_name'     // column in tutor_applications
+        );
+    }*/
 }

@@ -13,6 +13,8 @@ use App\Http\Controllers\Learner\TutorController;
 use App\Http\Controllers\Learner\RequestController;
 use App\Http\Controllers\Learner\SessionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Tutor\TutorRequestController;
+use App\Http\Controllers\Tutor\TutorSessionController;
 
 Route::get('/', function () {
     return view('index');
@@ -43,9 +45,12 @@ Route::middleware(['role:learner,tutor', 'profile.complete'])->prefix('learner')
     Route::get('/feedback', [FeedbackController::class, 'index'])->name('learner.feedback');
     Route::get('/feedback-success', [FeedbackController::class, 'feedbackSuccess'])->name('learner.feedbackSuccess');
     Route::post('/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
-    Route::get('/learner/find-tutor', [TutorController::class, 'index'])->name('learner.findTutor');
-    Route::get('/learner/my-requests', [App\Http\Controllers\Learner\RequestController::class, 'index'])->name('learner.myRequests');
-    Route::get('/learner/my-sessions', [App\Http\Controllers\Learner\SessionController::class, 'index'])->name('learner.mySessions');
+    Route::get('/find-tutor', [TutorController::class, 'index'])->name('learner.findTutor');
+    Route::get('/request-session/{id}', [TutorController::class, 'show'])->name('learner.requestSession');
+    Route::post('/request-session', [TutorController::class, 'store'])->name('learner.session.store');
+    Route::get('/my-requests', [App\Http\Controllers\Learner\RequestController::class, 'index'])->name('learner.myRequests');
+    Route::get('/my-sessions', [App\Http\Controllers\Learner\SessionController::class, 'index'])->name('learner.mySessions');
+    
     // Route::get('/subjects', [LearnerController::class, 'subjects'])->name('learner.subjects');
     // Route::get('/feedback', [LearnerController::class, 'feedback'])->name('learner.feedback');
     // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
@@ -55,7 +60,17 @@ Route::middleware(['role:tutor', 'profile.complete'])
      ->prefix('tutor')
      ->group(function () {
          Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('tutor.dashboard');
-     });
+         // My Requests
+        Route::get('/my-requests', [TutorRequestController::class, 'index'])->name('tutor.myRequests');
+        Route::post('/my-requests/{id}/approve', [TutorRequestController::class, 'approve']);
+        Route::post('/my-requests/{id}/reject', [TutorRequestController::class, 'reject']);
+
+        // My Sessions
+        Route::get('/my-sessions', [TutorSessionController::class, 'index'])->name('tutor.mySessions');
+        Route::post('/my-sessions/{id}/complete', [TutorSessionController::class, 'complete']);
+        Route::post('/my-sessions/{id}/cancel', [TutorSessionController::class, 'cancel']);
+        Route::post('/my-sessions/{id}/miss', [TutorSessionController::class, 'miss']);
+    });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', [AdminDashboard::class, 'dashboard'])->name('admin.dashboard');
