@@ -14,7 +14,7 @@ Route::get('/', function () {
     return view('index');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'account.status'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::get('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
@@ -25,7 +25,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/switch-role', [\App\Http\Controllers\RoleSwitchController::class, 'switch'])->name('switch.role');
 });
 
-Route::middleware(['role:learner,tutor', 'profile.complete'])->prefix('learner')->group(function () {
+Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])->prefix('learner')->group(function () {
     Route::get('/dashboard', [LearnerDashboard::class, 'index'])->name('learner.dashboard');
     Route::resource('learning-goals', \App\Http\Controllers\Learner\LearningGoalController::class)->only([
         'store',
@@ -40,7 +40,7 @@ Route::middleware(['role:learner,tutor', 'profile.complete'])->prefix('learner')
     // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
 });
 
-Route::middleware(['role:tutor', 'profile.complete'])
+Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
      ->prefix('tutor')
      ->group(function () {
          Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('tutor.dashboard');
@@ -56,6 +56,11 @@ Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(f
         ->name('admin.tutor-applications.approve');
     Route::post('/tutor-applications/{id}/reject', [App\Http\Controllers\Admin\TutorApplicationController::class, 'reject'])
         ->name('admin.tutor-applications.reject');
+    Route::get('/users', [App\Http\Controllers\Admin\UserManagementController::class, 'index'])->name('admin.users.index');
+    Route::get('/users/{user}', [App\Http\Controllers\Admin\UserManagementController::class, 'show'])->name('admin.users.show');
+    Route::post('/users/{user}/roles', [App\Http\Controllers\Admin\UserManagementController::class, 'updateRoles'])->name('admin.users.roles.update');
+    Route::post('/users/{user}/deactivate', [App\Http\Controllers\Admin\UserManagementController::class, 'deactivate'])->name('admin.users.deactivate');
+    Route::post('/users/{user}/reactivate', [App\Http\Controllers\Admin\UserManagementController::class, 'reactivate'])->name('admin.users.reactivate');
 });
 
 
