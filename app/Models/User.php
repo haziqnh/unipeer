@@ -97,4 +97,14 @@ class User extends Authenticatable
     {
         return $this->hasOne(UserAccountStatus::class);
     }
+
+    public function tutorSubjects()
+    {
+        return $this->belongsToMany(
+            \App\Models\Subject::class,
+            'tutor_subjects',
+            'user_id',
+            'subject_id'
+        );
+    }
 }

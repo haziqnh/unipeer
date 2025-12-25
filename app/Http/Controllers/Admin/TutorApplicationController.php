@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\TutorApplication;
 use App\Models\User;
+use App\Models\Subject;
 use App\Services\NotificationService;
 
 class TutorApplicationController extends Controller
@@ -42,12 +43,20 @@ class TutorApplicationController extends Controller
         $application->save();
 
         // Assign role "Tutor" to the user
-        $user = User::find($application->user_id);
+        $user = User::findOrFail($application->user_id);
 
         if (!$user->hasRole('tutor')) {
             $user->roles()->attach(
                 \App\Models\Role::where('name', 'tutor')->first()->id
             );
+        }
+
+        // Assign subjects to TutorSubject table
+        $subjectNames = $application->subjects ?? [];
+        $subjectIds = Subject::whereIn('name', $subjectNames)->pluck('id');
+
+        if ($subjectIds->isNotEmpty()) {
+            $user->tutorSubjects()->syncWithoutDetaching($subjectIds);
         }
 
         // Send notification to user about approval
@@ -59,7 +68,7 @@ class TutorApplicationController extends Controller
 
         return redirect()
             ->route('admin.tutor-applications.show', $id)
-            ->with('success', 'Tutor application approved and role granted.');
+            ->with('success', 'Tutor application approved, role granted and subjects assigned.');
     }
 
     public function reject($id, NotificationService $ns)
