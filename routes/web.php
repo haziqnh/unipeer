@@ -1,13 +1,23 @@
 <?php
 
+// General Controllers
 use App\Http\Controllers\Settings\ProfileController;
-use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
-use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
-use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\NotificationController;
+
+// Learner Controllers
+use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
 use App\Http\Controllers\Learner\TutorApplicationController;
-// use App\Http\Controllers\TutorController;
+
+// Admin Controllers
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\SubjectController;
+
+// Tutor Controllers
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\TutorAvailabilityController;
+
+
+//------------------------------------------
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -44,6 +54,11 @@ Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
      ->prefix('tutor')
      ->group(function () {
          Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('tutor.dashboard');
+         Route::get('/availability', [TutorAvailabilityController::class, 'index'])->name('tutor.availability.index');
+         Route::post('/availability', [TutorAvailabilityController::class, 'store'])->name('tutor.availability.store');
+         Route::put('/availability/{availability}', [TutorAvailabilityController::class, 'update'])->name('tutor.availability.update');
+         Route::delete('/availability/{availability}', [TutorAvailabilityController::class, 'destroy'])->name('tutor.availability.destroy');
+         Route::post('/availability/{availability}/toggle', [TutorAvailabilityController::class, 'toggle'])->name('tutor.availability.toggle');
      });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {
