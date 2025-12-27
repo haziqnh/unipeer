@@ -107,4 +107,9 @@ class User extends Authenticatable
             'subject_id'
         );
     }
+
+    public function tutoringRequests()
+    {
+        return $this->hasMany(TutoringRequest::class, 'learner_id');
+    }
 }

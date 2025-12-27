@@ -45,9 +45,9 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
     Route::get('/tutor-application', [TutorApplicationController::class, 'tutorApplication'])->name('learner.tutorApplication');
     Route::get('/tutor-application-success', [TutorApplicationController::class, 'tutorApplicationSuccess'])->name('learner.tutorApplicationSuccess');
     Route::post('/submit-tutor-application', [TutorApplicationController::class, 'store'])->name('tutorApplication.submit');
-    // Route::get('/subjects', [LearnerController::class, 'subjects'])->name('learner.subjects');
-    // Route::get('/feedback', [LearnerController::class, 'feedback'])->name('learner.feedback');
-    // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
+    Route::get('/tutoring-requests/index', [App\Http\Controllers\Learner\TutoringRequestController::class, 'index'])->name('learner.tutoring-requests.index');
+    Route::post('/tutoring-requests', [App\Http\Controllers\Learner\TutoringRequestController::class, 'store'])->name('learner.tutoring-requests.store');
+    Route::post('/tutoring-requests/{request}/cancel', [App\Http\Controllers\Learner\TutoringRequestController::class, 'cancel'])->name('learner.tutoring-requests.cancel');
 });
 
 Route::middleware(['role:tutor', 'profile.complete', 'account.status'])

@@ -20,4 +20,9 @@ class Subject extends Model
     {
         return $this->belongsToMany(TutorSubject::class);
     }
+
+    public function tutoringRequests()
+    {
+        return $this->hasMany(TutoringRequest::class);
+    }
 }
