@@ -9,6 +9,7 @@ use App\Models\TutoringRequestSlot;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use App\Services\MatchingService;
 
 
 
@@ -27,7 +28,18 @@ class TutoringRequestController extends Controller
         return view('learner.tutoring-requests.index', compact('subjects', 'requests'));
     }
 
-    public function store(Request $request)
+    public function show($id)
+    {
+        $request = TutoringRequest::with([
+            'subject',
+            'slots',
+            'matches.tutor.profile',
+        ])->where('learner_id', Auth::id())->findOrFail($id);
+
+        return view('learner.tutoring-requests.show', compact('request'));
+    }
+
+    public function store(Request $request, MatchingService $matchingService)
     {
         $request->validate([
             'subject_id' => ['required', 'exists:subjects,id'],
@@ -83,7 +95,7 @@ class TutoringRequestController extends Controller
         }
 
         // Create Tutoring Request and Slots in a transaction
-        DB::transaction(function () use ($request, $slots) {
+        $tutoringRequest = DB::transaction(function () use ($request, $slots) {
             $tutoringRequest = TutoringRequest::create([
                 'learner_id' => Auth::id(),
                 'subject_id' => $request->subject_id,
@@ -98,10 +110,13 @@ class TutoringRequestController extends Controller
                     'end_at' => Carbon::parse($slot['end_at']),
                 ]);
             }
+            return $tutoringRequest;
         });
+        // Trigger auto-matching
+        $matchingService->autoMatch($tutoringRequest);
 
         return redirect()->route('learner.tutoring-requests.index')
-        ->with('success', 'Tutoring request created successfully.');
+        ->with('success', 'Tutoring request submitted. Tutors are being matched.');
 
     }
 

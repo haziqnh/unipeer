@@ -12,6 +12,7 @@ class UserProfile extends Model
         'ic_number',
         'phone',
         'address',
+        'accepting_new_tutees',
     ];
 
     public $timestamps = false;

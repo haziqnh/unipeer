@@ -112,4 +112,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(TutoringRequest::class, 'learner_id');
     }
+
+    public function tutoringMatches()
+    {
+        return $this->hasMany(TutoringMatch::class, 'tutor_id');
+    }
+
+    public function availabilities()
+    {
+        return $this->hasMany(TutorAvailability::class, 'tutor_id');
+    }
 }

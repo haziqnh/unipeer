@@ -48,6 +48,8 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
     Route::get('/tutoring-requests/index', [App\Http\Controllers\Learner\TutoringRequestController::class, 'index'])->name('learner.tutoring-requests.index');
     Route::post('/tutoring-requests', [App\Http\Controllers\Learner\TutoringRequestController::class, 'store'])->name('learner.tutoring-requests.store');
     Route::post('/tutoring-requests/{request}/cancel', [App\Http\Controllers\Learner\TutoringRequestController::class, 'cancel'])->name('learner.tutoring-requests.cancel');
+    Route::get('/tutoring-requests/{request}', [App\Http\Controllers\Learner\TutoringRequestController::class, 'show'])->name('learner.tutoring-requests.show');
+    Route::post('/tutoring-matches/{match}/accept', [App\Http\Controllers\Learner\TutoringMatchController::class, 'accept'])->name('learner.tutoring-matches.accept');
 });
 
 Route::middleware(['role:tutor', 'profile.complete', 'account.status'])

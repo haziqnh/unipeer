@@ -27,4 +27,9 @@ class TutoringRequest extends Model
     {
         return $this->hasMany(TutoringRequestSlot::class);
     }
+
+    public function matches()
+    {
+        return $this->hasMany(TutoringMatch::class);
+    }
 }
