@@ -24,9 +24,6 @@ class TutoringMatchController extends Controller
                 ->where('id', '!=', $match->id)
                 ->update(['status' => 'rejected']);
 
-            // Accept selected tutor
-            $match->update(['status' => 'accepted']);
-
             // Update request status
             $request->update(['status' => 'matched']);
         });

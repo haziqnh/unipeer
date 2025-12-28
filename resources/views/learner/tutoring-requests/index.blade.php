@@ -164,12 +164,12 @@
                 <tbody>
                     @forelse ($requests as $req)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $req->id }}</td>
                         <td>{{ $req->subject->name }}</td>
 
                         <td>
                             <span class="badge bg-{{ 
-                                $req->status === 'open' ? 'warning' :
+                                $req->status === 'open' ? 'success' :
                                 ($req->status === 'matched' ? 'primary' : 'secondary')
                             }}">
                                 {{ ucfirst($req->status) }}
@@ -192,6 +192,10 @@
                                 {{ ucfirst($req->status) }}
                             </button>
                             @endif
+                            <a href="{{ route('learner.tutoring-requests.show', $req->id) }}"
+                                class="btn btn-sm btn-outline-primary">
+                                View Details
+                            </a>
                         </td>
                     </tr>
                     @empty

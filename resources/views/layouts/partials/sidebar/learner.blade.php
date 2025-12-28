@@ -19,7 +19,7 @@
     </li>
 
     <li class="nav-item">
-        <a href="{{ route('learner.tutoring-requests.index') }}" class="nav-link {{ request()->is('learner/tutoring-requests/index') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Request Tutoring">
+        <a href="{{ route('learner.tutoring-requests.index') }}" class="nav-link {{ request()->is('learner/tutoring-requests/*') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Request Tutoring">
             <span class="material-icons me-2">schedule</span> <span class="nav-text">Request Tutoring</span>
         </a>
     </li>

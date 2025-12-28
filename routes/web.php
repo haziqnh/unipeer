@@ -49,6 +49,7 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
     Route::post('/tutoring-requests', [App\Http\Controllers\Learner\TutoringRequestController::class, 'store'])->name('learner.tutoring-requests.store');
     Route::post('/tutoring-requests/{request}/cancel', [App\Http\Controllers\Learner\TutoringRequestController::class, 'cancel'])->name('learner.tutoring-requests.cancel');
     Route::get('/tutoring-requests/{request}', [App\Http\Controllers\Learner\TutoringRequestController::class, 'show'])->name('learner.tutoring-requests.show');
+    Route::post('/tutoring-requests/{tutoringRequest}/retry-match', [App\Http\Controllers\Learner\TutoringRequestController::class, 'retryMatch'])->name('learner.tutoring-requests.retry-match');
     Route::post('/tutoring-matches/{match}/accept', [App\Http\Controllers\Learner\TutoringMatchController::class, 'accept'])->name('learner.tutoring-matches.accept');
 });
 
@@ -61,6 +62,9 @@ Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
          Route::put('/availability/{availability}', [TutorAvailabilityController::class, 'update'])->name('tutor.availability.update');
          Route::delete('/availability/{availability}', [TutorAvailabilityController::class, 'destroy'])->name('tutor.availability.destroy');
          Route::post('/availability/{availability}/toggle', [TutorAvailabilityController::class, 'toggle'])->name('tutor.availability.toggle');
+         Route::get('/session-requests', [App\Http\Controllers\Tutor\SessionRequestController::class, 'index'])->name('tutor.session-requests.index');
+         Route::get('/session-requests/{request}', [App\Http\Controllers\Tutor\SessionRequestController::class, 'show'])->name('tutor.session-requests.show');
+         Route::post('/session-requests/{request}/confirm', [App\Http\Controllers\Tutor\SessionRequestController::class, 'confirm'])->name('tutor.session-requests.confirm');
      });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {

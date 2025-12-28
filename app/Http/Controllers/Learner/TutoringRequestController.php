@@ -36,7 +36,37 @@ class TutoringRequestController extends Controller
             'matches.tutor.profile',
         ])->where('learner_id', Auth::id())->findOrFail($id);
 
-        return view('learner.tutoring-requests.show', compact('request'));
+        $acceptedMatch = $request->matches->firstWhere('status', 'accepted');
+
+        return view('learner.tutoring-requests.show', compact('request', 'acceptedMatch'));
+    }
+
+    public function retryMatch(TutoringRequest $tutoringRequest, MatchingService $matchingService)
+    {
+        // Ensure the request belongs to the authenticated learner
+        if ($tutoringRequest->learner_id !== Auth::id()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Only open request can retry matching
+        if ($tutoringRequest->status !== 'open') {
+            return back()->withErrors(['error' => 'Only open requests can retry matching.']);
+        }
+
+        if ($tutoringRequest->updated_at->gt(now()->subMinutes(1))) {
+            return back()->withErrors(['error' =>'Please wait a minute before retrying.']);
+        }
+
+        // Remove old proposed matches only
+        $tutoringRequest->matches()->where('status', 'proposed')->delete();
+
+        // Trigger auto-matching
+        $matchingService->autoMatch($tutoringRequest);
+
+        //Update the updated_at timestamp to prevent immediate retries
+        $tutoringRequest->touch();
+
+        return back()->with('success', 'Auto matching has been retried.');
     }
 
     public function store(Request $request, MatchingService $matchingService)

@@ -32,4 +32,9 @@ class TutoringRequest extends Model
     {
         return $this->hasMany(TutoringMatch::class);
     }
+
+    public function session()
+    {
+        return $this->hasOne(TutoringSession::class, 'tutoring_request_id');
+    }
 }

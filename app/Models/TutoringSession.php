@@ -25,4 +25,19 @@ class TutoringSession extends Model
         'end_at' => 'datetime',
         'confirmed_at' => 'datetime',
     ];
+
+    public function tutoringRequest()
+    {
+        return $this->belongsTo(TutoringRequest::class, 'tutoring_request_id');
+    }
+
+    public function tutor()
+    {
+        return $this->belongsTo(User::class, 'tutor_id');
+    }
+
+    public function learner()
+    {
+        return $this->belongsTo(User::class, 'learner_id');
+    }
 }
