@@ -26,6 +26,13 @@
         </a>
     </li>
 
+    <li class="nav-item">
+        <a href="{{ route('tutor.sessions.index') }}" class="nav-link {{ request()->is('tutor/my-sessions*') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip"
+            data-bs-placement="right" title="My Sessions">
+            <span class="material-icons me-2">event</span> <span class="nav-text">My Sessions</span>
+        </a>
+    </li>
+
     <li class="nav-item mt-auto">
         <a href="#"
             class="nav-link text-danger d-flex align-items-center"

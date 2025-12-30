@@ -51,6 +51,9 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
     Route::get('/tutoring-requests/{request}', [App\Http\Controllers\Learner\TutoringRequestController::class, 'show'])->name('learner.tutoring-requests.show');
     Route::post('/tutoring-requests/{tutoringRequest}/retry-match', [App\Http\Controllers\Learner\TutoringRequestController::class, 'retryMatch'])->name('learner.tutoring-requests.retry-match');
     Route::post('/tutoring-matches/{match}/accept', [App\Http\Controllers\Learner\TutoringMatchController::class, 'accept'])->name('learner.tutoring-matches.accept');
+
+    Route::get('/my-sessions', [App\Http\Controllers\Learner\MySessionController::class, 'index'])->name('learner.sessions.index');
+    Route::get('/my-sessions/{session}', [App\Http\Controllers\Learner\MySessionController::class, 'show'])->name('learner.sessions.show');
 });
 
 Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
@@ -65,6 +68,11 @@ Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
          Route::get('/session-requests', [App\Http\Controllers\Tutor\SessionRequestController::class, 'index'])->name('tutor.session-requests.index');
          Route::get('/session-requests/{request}', [App\Http\Controllers\Tutor\SessionRequestController::class, 'show'])->name('tutor.session-requests.show');
          Route::post('/session-requests/{request}/confirm', [App\Http\Controllers\Tutor\SessionRequestController::class, 'confirm'])->name('tutor.session-requests.confirm');
+         Route::get('/my-sessions', [App\Http\Controllers\Tutor\MySessionController::class, 'index'])->name('tutor.sessions.index');
+         Route::get('/my-sessions/{session}', [App\Http\Controllers\Tutor\MySessionController::class, 'show'])->name('tutor.sessions.show');
+         Route::post('/my-sessions/{session}/cancel', [App\Http\Controllers\Tutor\MySessionController::class, 'cancel'])->name('tutor.sessions.cancel');
+         Route::get('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'completeForm'])->name('tutor.sessions.complete-form');
+         Route::post('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'complete'])->name('tutor.sessions.complete');
      });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {

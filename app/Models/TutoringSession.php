@@ -40,4 +40,9 @@ class TutoringSession extends Model
     {
         return $this->belongsTo(User::class, 'learner_id');
     }
+
+    public function subject()
+    {
+        return $this->belongsTo(Subject::class, 'subject_id');
+    }
 }

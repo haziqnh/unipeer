@@ -24,7 +24,7 @@
                     <span class="material-icons">menu</span>
                 </button>
 
-                <a class="navbar-brand d-flex align-items-center ms-2" href="#">
+                <a class="navbar-brand d-flex align-items-center ms-2" href="/index">
                     <span class="material-icons me-1">school</span>
                     <span class="logo-text">UNIPeer</span>
                 </a>
