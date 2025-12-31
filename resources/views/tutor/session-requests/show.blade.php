@@ -62,7 +62,7 @@
                     <label class="form-check-label fw-semibold"
                         for="slot{{ $slot->id }}">
                         {{ $slot->start_at->format('d M Y, h:i A') }}
-                        –
+                        -
                         {{ $slot->end_at->format('h:i A') }}
                     </label>
                 </div>

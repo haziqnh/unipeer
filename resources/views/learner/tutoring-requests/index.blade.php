@@ -58,6 +58,15 @@
                     </select>
                 </div>
 
+                {{-- Preferred Tutor --}}
+                @if ($preferredTutor)
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Preferred Tutor</label>
+                    <input type="text" class="form-control" value="{{ $preferredTutor->profile->full_name }}" disabled>
+                    <input type="hidden" name="preferred_tutor_id" value="{{ $preferredTutor->id }}">
+                </div>
+                @endif
+
                 {{-- Notes --}}
                 <div class="mb-4">
                     <label class="form-label fw-semibold">Notes (Optional)</label>

@@ -16,16 +16,26 @@ use App\Services\MatchingService;
 
 class TutoringRequestController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $preferredTutor = null;
         $subjects = \App\Models\Subject::orderBy('name')->get();
+
+        if ($request->filled('tutor_id')) {
+            $preferredTutor = \App\Models\User::with('tutorSubjects')
+                ->where('id', $request->tutor_id)
+                ->whereHas('roles', fn ($q) => $q->where('name', 'tutor'))
+                ->firstOrFail();
+
+            $subjects = $preferredTutor->tutorSubjects;
+        }
 
         $requests = TutoringRequest::with('subject')
             ->where('learner_id', Auth::id())
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
-        return view('learner.tutoring-requests.index', compact('subjects', 'requests'));
+        return view('learner.tutoring-requests.index', compact('subjects', 'requests', 'preferredTutor'));
     }
 
     public function show($id)
@@ -71,12 +81,15 @@ class TutoringRequestController extends Controller
 
     public function store(Request $request, MatchingService $matchingService)
     {
+        $preferredTutorId = $request->input('preferred_tutor_id');
+
         $request->validate([
             'subject_id' => ['required', 'exists:subjects,id'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'slots' => ['required', 'array', 'min:1'],
             'slots.*.start_at' => ['required', 'date', 'after:now'],
             'slots.*.end_at' => ['required', 'date',],
+            'preferred_tutor_id' => ['nullable', 'exists:users,id'],
         ]);
 
         $slots = $request->input('slots');
@@ -124,6 +137,36 @@ class TutoringRequestController extends Controller
             }
         }
 
+        if ($preferredTutorId) {
+
+            $tutor = \App\Models\User::findOrFail($preferredTutorId);
+
+            // Tutor must teach the selected subject
+            $canTeach = $tutor->tutorSubjects()
+                ->where('subjects.id', $request->subject_id)
+                ->exists();
+
+            // Validate preferred tutor
+            if (!$tutor) {
+                return back()->withErrors([
+                    'preferred_tutor_id' => 'The selected preferred tutor is invalid.',
+                ])->withInput();
+            }
+
+            if (!$canTeach) {
+                return back()->withErrors([
+                    'subject_id' => 'The selected tutor does not teach this subject.',
+                ])->withInput();
+            }
+
+            // Tutor must accept new tutees
+            if (!optional($tutor->profile)->accepting_new_tutees) {
+                return back()->withErrors([
+                    'error' => 'This tutor is not accepting new tutees.',
+                ])->withInput();
+            }
+        }
+
         // Create Tutoring Request and Slots in a transaction
         $tutoringRequest = DB::transaction(function () use ($request, $slots) {
             $tutoringRequest = TutoringRequest::create([
@@ -142,12 +185,30 @@ class TutoringRequestController extends Controller
             }
             return $tutoringRequest;
         });
-        // Trigger auto-matching
-        $matchingService->autoMatch($tutoringRequest);
 
-        return redirect()->route('learner.tutoring-requests.index')
-        ->with('success', 'Tutoring request submitted. Tutors are being matched.');
+        if ($preferredTutorId) {
+            // Preferred tutor selected: create a proposed match directly.
+            $tutoringRequest->matches()->create([
+                'tutor_id' => $preferredTutorId,
+                'status' => 'accepted',
+                'matched_by' => 'learner',
+            ]);
 
+            $tutoringRequest->update([
+                'status' => 'matched',
+            ]);
+
+            return redirect()
+                ->route('learner.tutoring-requests.show', $tutoringRequest)
+                ->with('success', 'Your request has been sent to the selected tutor.');
+        } else {
+            // Auto-matching if no preferred tutor selected.
+            $matchingService->autoMatch($tutoringRequest);
+
+            return redirect()
+                ->route('learner.tutoring-requests.index')
+                ->with('success', 'Tutoring request submitted. Tutors are being matched.');
+        }
     }
 
     public function cancel(TutoringRequest $request)

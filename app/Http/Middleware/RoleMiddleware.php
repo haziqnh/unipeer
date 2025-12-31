@@ -19,7 +19,7 @@ class RoleMiddleware
         $user = Auth::user();
 
         if (!$user) {
-            abort(403, 'Access denied'); // If user is not authenticated
+            return redirect()->route('login'); // If user is not authenticated redirect to login
         }
 
         if (!$user->roles()->whereIn('name', $roles)->exists()) {

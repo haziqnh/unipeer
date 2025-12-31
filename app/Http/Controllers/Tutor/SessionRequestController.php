@@ -17,7 +17,7 @@ class SessionRequestController extends Controller
         $requests = TutoringRequest::where('status', 'matched')
             ->whereHas('matches', function ($query) {
                 $query->where('tutor_id', Auth::id())
-                    ->where('status', 'proposed');
+                    ->where('status', 'accepted');
             })
             ->with(['subject', 'learner.profile'])
             ->latest()
@@ -31,7 +31,7 @@ class SessionRequestController extends Controller
         // Ensure the tutor is matched to this request
         $match = $request->matches()
             ->where('tutor_id', Auth::id())
-            ->where('status', 'proposed')
+            ->where('status', 'accepted')
             ->firstOrFail();
 
         // if (!$match) {
@@ -65,8 +65,20 @@ class SessionRequestController extends Controller
                         ->where('end_at', '>', $slot->start_at);
                 })->exists();
 
+            // Double booking check for Learner
+            $conflictLearner = TutoringSession::where('learner_id', $request->learner_id)
+                ->whereIn('status', ['pending', 'confirmed'])
+                ->where(function ($query) use ($slot) {
+                    $query->where('start_at', '<', $slot->end_at)
+                        ->where('end_at', '>', $slot->start_at);
+                })->exists();
+
             if ($request->session) {
                 abort(422, 'This tutoring request already has a confirmed session.');
+            }
+
+            if ($conflictLearner) {
+                abort(422, 'The learner already has a session booked during this time slot.');
             }
 
             if ($conflict) {

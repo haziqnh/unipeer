@@ -45,8 +45,8 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
     Route::get('/tutor-application', [TutorApplicationController::class, 'tutorApplication'])->name('learner.tutorApplication');
     Route::get('/tutor-application-success', [TutorApplicationController::class, 'tutorApplicationSuccess'])->name('learner.tutorApplicationSuccess');
     Route::post('/submit-tutor-application', [TutorApplicationController::class, 'store'])->name('tutorApplication.submit');
-    Route::get('/tutoring-requests/index', [App\Http\Controllers\Learner\TutoringRequestController::class, 'index'])->name('learner.tutoring-requests.index');
-    Route::post('/tutoring-requests', [App\Http\Controllers\Learner\TutoringRequestController::class, 'store'])->name('learner.tutoring-requests.store');
+    Route::get('/tutoring-requests', [App\Http\Controllers\Learner\TutoringRequestController::class, 'index'])->name('learner.tutoring-requests.index');
+    Route::post('/tutoring-requests/create', [App\Http\Controllers\Learner\TutoringRequestController::class, 'store'])->name('learner.tutoring-requests.store');
     Route::post('/tutoring-requests/{request}/cancel', [App\Http\Controllers\Learner\TutoringRequestController::class, 'cancel'])->name('learner.tutoring-requests.cancel');
     Route::get('/tutoring-requests/{request}', [App\Http\Controllers\Learner\TutoringRequestController::class, 'show'])->name('learner.tutoring-requests.show');
     Route::post('/tutoring-requests/{tutoringRequest}/retry-match', [App\Http\Controllers\Learner\TutoringRequestController::class, 'retryMatch'])->name('learner.tutoring-requests.retry-match');
@@ -54,6 +54,9 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
 
     Route::get('/my-sessions', [App\Http\Controllers\Learner\MySessionController::class, 'index'])->name('learner.sessions.index');
     Route::get('/my-sessions/{session}', [App\Http\Controllers\Learner\MySessionController::class, 'show'])->name('learner.sessions.show');
+
+    Route::get('/find-tutors', [App\Http\Controllers\Learner\TutorFinderController::class, 'index'])->name('learner.find-tutor.index');
+    Route::get('/find-tutors/{tutor}', [App\Http\Controllers\Learner\TutorFinderController::class, 'show'])->name('learner.tutors.show');
 });
 
 Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
