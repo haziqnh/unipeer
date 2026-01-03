@@ -15,4 +15,14 @@ class Subject extends Model
         'name',
         'code',
     ];
+
+    public function tutorSubjects()
+    {
+        return $this->belongsToMany(TutorSubject::class);
+    }
+
+    public function tutoringRequests()
+    {
+        return $this->hasMany(TutoringRequest::class);
+    }
 }

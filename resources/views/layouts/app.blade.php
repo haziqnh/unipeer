@@ -11,7 +11,7 @@
     @stack('styles')
 </head>
 
-<body class="loading">
+<body class="loading bg-light">
 
     <!-- ===== NAVBAR ===== -->
     <header class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
@@ -24,7 +24,7 @@
                     <span class="material-icons">menu</span>
                 </button>
 
-                <a class="navbar-brand d-flex align-items-center ms-2" href="#">
+                <a class="navbar-brand d-flex align-items-center ms-2" href="/index">
                     <span class="material-icons me-1">school</span>
                     <span class="logo-text">UNIPeer</span>
                 </a>
@@ -273,11 +273,37 @@
                 <hr class="my-3">
 
                 <h6 class="text-uppercase text-muted mb-2">Upcoming Sessions</h6>
+
+                <div id="upcomingSessionsData" class="d-none" data-sessions='@json($jsSessions)'></div>
+
                 <ul class="list-group upcoming-sessions">
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span>Technical Math 2</span>
-                        <span class="badge bg-primary">2025-11-10</span>
+
+                    @forelse ($upcomingSessions as $session)
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                        <span>
+                            {{ $session->subject->name }}
+
+                            <small class="text-muted d-block">
+                                @if ($session->tutor_id === auth()->id())
+                                With {{ $session->learner->profile->full_name ?? 'Learner' }}
+                                @else
+                                With {{ $session->tutor->profile->full_name ?? 'Tutor' }}
+                                @endif
+                            </small>
+                        </span>
+
+                        <span class="badge bg-primary">
+                            {{ $session->start_at->format('d M') }}
+                        </span>
+
                     </li>
+                    @empty
+                    <li class="list-group-item text-muted text-center">
+                        No upcoming sessions
+                    </li>
+                    @endforelse
+
                 </ul>
             </div>
         </aside>
@@ -285,9 +311,9 @@
     </div>
 
     <!-- JS -->
+     @stack('scripts')
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('js/panel.js') }}"></script>
-    @stack('scripts')
 
 </body>
 

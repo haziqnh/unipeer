@@ -13,8 +13,23 @@
     </li>
 
     <li class="nav-item">
-        <a href="{{ route('learner.tutorApplication') }}" class="nav-link {{ request()->is('learner/tutor-application') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Become a Tutor">
-            <span class="material-icons me-2">people</span> <span class="nav-text">Become a Tutor</span>
+        <a href="{{ route('tutor.availability.index') }}" class="nav-link {{ request()->is('tutor/availability') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip"
+            data-bs-placement="right" title="Availability">
+            <span class="material-icons me-2">event_available</span> <span class="nav-text">My Availability</span>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ route('tutor.session-requests.index') }}" class="nav-link {{ request()->is('tutor/session-requests*') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip"
+            data-bs-placement="right" title="Session Requests">
+            <span class="material-icons me-2">schedule</span> <span class="nav-text">Session Requests</span>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ route('tutor.sessions.index') }}" class="nav-link {{ request()->is('tutor/my-sessions*') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip"
+            data-bs-placement="right" title="My Sessions">
+            <span class="material-icons me-2">event</span> <span class="nav-text">My Sessions</span>
         </a>
     </li>
 

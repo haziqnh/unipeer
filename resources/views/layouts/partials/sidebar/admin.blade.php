@@ -6,6 +6,12 @@
     </li>
 
     <li class="nav-item">
+        <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
+            <span class="material-icons me-2">people</span> <span class="nav-text">User Management</span>
+        </a>
+    </li>
+
+    <li class="nav-item">
         <a href="{{ route('subjects.index') }}" class="nav-link {{ request()->is('admin/subjects*') ? 'active' : '' }}">
             <span class="material-icons me-2">book</span> <span class="nav-text">Subject Management</span>
         </a>

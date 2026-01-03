@@ -1,20 +1,30 @@
 <?php
 
+// General Controllers
 use App\Http\Controllers\Settings\ProfileController;
-use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
-use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
-use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
-use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\NotificationController;
+
+// Learner Controllers
+use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
 use App\Http\Controllers\Learner\TutorApplicationController;
-// use App\Http\Controllers\TutorController;
+
+// Admin Controllers
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\SubjectController;
+
+// Tutor Controllers
+use App\Http\Controllers\Tutor\DashboardController as TutorDashboard;
+use App\Http\Controllers\Tutor\TutorAvailabilityController;
+
+
+//------------------------------------------
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('index');
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'account.status'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::get('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
@@ -25,7 +35,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/switch-role', [\App\Http\Controllers\RoleSwitchController::class, 'switch'])->name('switch.role');
 });
 
-Route::middleware(['role:learner,tutor', 'profile.complete'])->prefix('learner')->group(function () {
+Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])->prefix('learner')->group(function () {
     Route::get('/dashboard', [LearnerDashboard::class, 'index'])->name('learner.dashboard');
     Route::resource('learning-goals', \App\Http\Controllers\Learner\LearningGoalController::class)->only([
         'store',
@@ -35,15 +45,37 @@ Route::middleware(['role:learner,tutor', 'profile.complete'])->prefix('learner')
     Route::get('/tutor-application', [TutorApplicationController::class, 'tutorApplication'])->name('learner.tutorApplication');
     Route::get('/tutor-application-success', [TutorApplicationController::class, 'tutorApplicationSuccess'])->name('learner.tutorApplicationSuccess');
     Route::post('/submit-tutor-application', [TutorApplicationController::class, 'store'])->name('tutorApplication.submit');
-    // Route::get('/subjects', [LearnerController::class, 'subjects'])->name('learner.subjects');
-    // Route::get('/feedback', [LearnerController::class, 'feedback'])->name('learner.feedback');
-    // Route::get('/profile', [LearnerController::class, 'profile'])->name('learner.profile');
+    Route::get('/tutoring-requests', [App\Http\Controllers\Learner\TutoringRequestController::class, 'index'])->name('learner.tutoring-requests.index');
+    Route::post('/tutoring-requests/create', [App\Http\Controllers\Learner\TutoringRequestController::class, 'store'])->name('learner.tutoring-requests.store');
+    Route::post('/tutoring-requests/{request}/cancel', [App\Http\Controllers\Learner\TutoringRequestController::class, 'cancel'])->name('learner.tutoring-requests.cancel');
+    Route::get('/tutoring-requests/{request}', [App\Http\Controllers\Learner\TutoringRequestController::class, 'show'])->name('learner.tutoring-requests.show');
+    Route::post('/tutoring-requests/{tutoringRequest}/retry-match', [App\Http\Controllers\Learner\TutoringRequestController::class, 'retryMatch'])->name('learner.tutoring-requests.retry-match');
+    Route::post('/tutoring-matches/{match}/accept', [App\Http\Controllers\Learner\TutoringMatchController::class, 'accept'])->name('learner.tutoring-matches.accept');
+
+    Route::get('/my-sessions', [App\Http\Controllers\Learner\MySessionController::class, 'index'])->name('learner.sessions.index');
+    Route::get('/my-sessions/{session}', [App\Http\Controllers\Learner\MySessionController::class, 'show'])->name('learner.sessions.show');
+
+    Route::get('/find-tutors', [App\Http\Controllers\Learner\TutorFinderController::class, 'index'])->name('learner.find-tutor.index');
+    Route::get('/find-tutors/{tutor}', [App\Http\Controllers\Learner\TutorFinderController::class, 'show'])->name('learner.tutors.show');
 });
 
-Route::middleware(['role:tutor', 'profile.complete'])
+Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
      ->prefix('tutor')
      ->group(function () {
          Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('tutor.dashboard');
+         Route::get('/availability', [TutorAvailabilityController::class, 'index'])->name('tutor.availability.index');
+         Route::post('/availability', [TutorAvailabilityController::class, 'store'])->name('tutor.availability.store');
+         Route::put('/availability/{availability}', [TutorAvailabilityController::class, 'update'])->name('tutor.availability.update');
+         Route::delete('/availability/{availability}', [TutorAvailabilityController::class, 'destroy'])->name('tutor.availability.destroy');
+         Route::post('/availability/{availability}/toggle', [TutorAvailabilityController::class, 'toggle'])->name('tutor.availability.toggle');
+         Route::get('/session-requests', [App\Http\Controllers\Tutor\SessionRequestController::class, 'index'])->name('tutor.session-requests.index');
+         Route::get('/session-requests/{request}', [App\Http\Controllers\Tutor\SessionRequestController::class, 'show'])->name('tutor.session-requests.show');
+         Route::post('/session-requests/{request}/confirm', [App\Http\Controllers\Tutor\SessionRequestController::class, 'confirm'])->name('tutor.session-requests.confirm');
+         Route::get('/my-sessions', [App\Http\Controllers\Tutor\MySessionController::class, 'index'])->name('tutor.sessions.index');
+         Route::get('/my-sessions/{session}', [App\Http\Controllers\Tutor\MySessionController::class, 'show'])->name('tutor.sessions.show');
+         Route::post('/my-sessions/{session}/cancel', [App\Http\Controllers\Tutor\MySessionController::class, 'cancel'])->name('tutor.sessions.cancel');
+         Route::get('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'completeForm'])->name('tutor.sessions.complete-form');
+         Route::post('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'complete'])->name('tutor.sessions.complete');
      });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {
@@ -56,6 +88,11 @@ Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(f
         ->name('admin.tutor-applications.approve');
     Route::post('/tutor-applications/{id}/reject', [App\Http\Controllers\Admin\TutorApplicationController::class, 'reject'])
         ->name('admin.tutor-applications.reject');
+    Route::get('/users', [App\Http\Controllers\Admin\UserManagementController::class, 'index'])->name('admin.users.index');
+    Route::get('/users/{user}', [App\Http\Controllers\Admin\UserManagementController::class, 'show'])->name('admin.users.show');
+    Route::post('/users/{user}/roles', [App\Http\Controllers\Admin\UserManagementController::class, 'updateRoles'])->name('admin.users.roles.update');
+    Route::post('/users/{user}/deactivate', [App\Http\Controllers\Admin\UserManagementController::class, 'deactivate'])->name('admin.users.deactivate');
+    Route::post('/users/{user}/reactivate', [App\Http\Controllers\Admin\UserManagementController::class, 'reactivate'])->name('admin.users.reactivate');
 });
 
 

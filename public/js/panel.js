@@ -69,11 +69,24 @@ document.addEventListener("DOMContentLoaded", () => {
   // ====== Calendar Section ======
   const calendarEl = document.getElementById("calendar");
 
-  const sessions = [
-    { date: "2025-11-10", title: "Math with John at 2PM" },
-    { date: "2025-11-12", title: "Physics with Sarah at 4PM" },
-    { date: "2025-12-01", title: "Interface Design with Amirul at 10AM" }
-  ];
+  const sessions = (() => {
+    if (Array.isArray(window.upcomingSessions)) return window.upcomingSessions;
+
+    const dataEl = document.getElementById("upcomingSessionsData");
+    const raw = dataEl?.dataset?.sessions;
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    return [];
+  })();
+
+  window.upcomingSessions = sessions;
 
   let currentMonth = new Date().getMonth();
   let currentYear = new Date().getFullYear();
