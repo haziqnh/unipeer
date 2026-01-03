@@ -8,7 +8,7 @@
 
 @section('content')
 <!-- Welcome Section -->
-    <h2 class="mb-1">Tutor Application Form</h2>
+    <h3 class="fw-bold text-primary mb-1">Tutor Application Form</h3>
     <p class="text-muted">
         Your effort today can inspire someone’s success tomorrow.
     </p>

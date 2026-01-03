@@ -22,7 +22,7 @@
                 <span class="material-icons text-primary me-2">event_available</span>
                 <div>
                     <div class="fw-semibold">Upcoming Session(s)</div>
-                    <div class="text-muted">3 session(s)</div>
+                    <div class="text-muted">{{ $upcomingCount }} session(s)</div>
                 </div>
             </div>
         </div>
@@ -33,7 +33,7 @@
                 <span class="material-icons text-success me-2">school</span>
                 <div>
                     <div class="fw-semibold">Subject(s) Enrolled</div>
-                    <div class="text-muted">5 subject(s)</div>
+                    <div class="text-muted">{{ $subjectCount }} subject(s)</div>
                 </div>
             </div>
         </div>
@@ -44,7 +44,7 @@
                 <span class="material-icons text-warning me-2">stars</span>
                 <div>
                     <div class="fw-semibold">Completed Session(s)</div>
-                    <div class="text-muted">12 session(s)</div>
+                    <div class="text-muted">{{ $completedCount }} session(s)</div>
                 </div>
             </div>
         </div>
@@ -67,49 +67,24 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>2025-11-10</td>
-                    <td>Technical Math 2</td>
-                    <td>Nusral Danial</td>
-                    <td>2:00 PM</td>
-                    <td><span class="badge bg-primary">Scheduled</span></td>
-                    <td>
-                        <button class="btn btn-sm btn-outline-primary toggle-contact-btn" type="button"
-                            data-bs-toggle="collapse" data-bs-target="#contact1" aria-expanded="false" aria-controls="contact1">
-                            Show
-                        </button>
-                    </td>
-                </tr>
-                <tr class="collapse bg-light" id="contact1">
-                    <td colspan="6">
-                        <div class="p-2">
-                            <strong>Email:</strong> nusral@example.com<br>
-                            <strong>Phone:</strong> +60 12-345 6789
-                        </div>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>2025-11-12</td>
-                    <td>Interface Design</td>
-                    <td>Amirul Aqmal</td>
-                    <td>10:00 AM</td>
-                    <td><span class="badge bg-primary">Scheduled</span></td>
-                    <td>
-                        <button class="btn btn-sm btn-outline-primary toggle-contact-btn" type="button"
-                            data-bs-toggle="collapse" data-bs-target="#contact2" aria-expanded="false" aria-controls="contact2">
-                            Show
-                        </button>
-                    </td>
-                </tr>
-                <tr class="collapse bg-light" id="contact2">
-                    <td colspan="6">
-                        <div class="p-2">
-                            <strong>Email:</strong> amirul@example.com<br>
-                            <strong>Phone:</strong> +60 13-987 6543
-                        </div>
-                    </td>
-                </tr>
+                @forelse ($upcomingSessions as $session)
+                    <tr>
+                        <td>{{ $session->start_at->format('Y-m-d') }}</td>
+                        <td>{{ $session->subject->name }}</td>
+                        <td>{{ $session->learner->profile->full_name ?? 'Learner' }}</td>
+                        <td>{{ $session->start_at->format('h:i A') }}</td>
+                        <td><span class="badge bg-primary">Scheduled</span></td>
+                        <td>
+                            <a href="{{ route('tutor.sessions.show', $session) }}" class="btn btn-sm btn-outline-primary">
+                                Details
+                            </a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No upcoming sessions.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
@@ -135,22 +110,25 @@
                     <div class="d-flex align-items-center mb-3">
                         <span class="material-icons text-warning me-2" style="font-size: 28px;">star</span>
                         <div>
-                            <h4 class="fw-bold mb-0">4.7 / 5</h4>
+                            <h4 class="fw-bold mb-0">{{ number_format($averageRating, 1) }} / 5</h4>
                             <small class="text-muted">Average rating from tutors</small>
                         </div>
                     </div>
 
-                    <ul class="list-group small">
-                        <li class="list-group-item">
-                            <strong>Sarah Lim:</strong> Great improvement on problem-solving skills! 🌟
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Amirul Aqmal:</strong> Keep practicing your UI layout exercises!
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Nusral Danial:</strong> Excellent consistency and participation.
-                        </li>
-                    </ul>
+                            <ul class="list-group small">
+                                @forelse ($feedbacks as $fb)
+                                <li class="list-group-item">
+                                    <strong>{{ $fb->fromUser->profile->full_name ?? 'Tutor' }}:</strong> {{ $fb->comment }}
+                                    <span class="text-warning">
+                                        @for ($i = 0; $i < $fb->rating; $i++)
+                                            &#9733;
+                                        @endfor
+                                    </span>
+                                </li>
+                                @empty
+                                <li class="list-group-item text-center text-muted">No feedback received yet.</li>
+                                @endforelse
+                            </ul>
                 </div>
             </div>
         </div>

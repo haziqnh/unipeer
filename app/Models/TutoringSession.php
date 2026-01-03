@@ -45,4 +45,9 @@ class TutoringSession extends Model
     {
         return $this->belongsTo(Subject::class, 'subject_id');
     }
+
+    public function feedbackAndRating()
+    {
+        return $this->hasMany(FeedbackAndRating::class, 'session_id');
+    }
 }

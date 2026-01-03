@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h4 class="fw-bold mb-3">Complete Session</h4>
+    <h3 class="fw-bold text-primary mb-3">Complete Session</h3>
 
     <form method="POST" action="{{ route('tutor.sessions.complete', $session) }}">
         @csrf

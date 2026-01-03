@@ -5,7 +5,7 @@
 @section('content')
 <div class="container">
 
-    <h4 class="fw-bold mb-4">My Tutoring Sessions</h4>
+    <h3 class="fw-bold mb-4 text-primary">My Tutoring Sessions</h3>
 
     @if ($sessions->isEmpty())
     <div class="alert alert-info">

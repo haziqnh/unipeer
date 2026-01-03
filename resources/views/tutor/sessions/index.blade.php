@@ -24,9 +24,9 @@
     <div class="card shadow-sm border-0">
         <div class="card-body">
 
-            <h4 class="fw-bold text-primary mb-3">
+            <h3 class="fw-bold text-primary mb-3">
                 My Tutoring Sessions
-            </h4>
+            </h3>
 
             <div class="table-responsive">
                 <table class="table align-middle mb-0">

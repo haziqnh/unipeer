@@ -7,7 +7,7 @@
     </li>
 
     <li class="nav-item">
-        <a href="#" class="nav-link d-flex align-items-center">
+        <a href="{{ route('learner.my-subject.index') }}" class="nav-link {{ request()->is('learner/my-subject*') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="My Subjects">
             <span class="material-icons me-2">book</span> <span class="nav-text">My Subjects</span>
         </a>
     </li>
@@ -33,6 +33,12 @@
     <li class="nav-item">
         <a href="{{ route('learner.sessions.index') }}" class="nav-link {{ request()->is('learner/my-sessions*') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="My Sessions">
             <span class="material-icons me-2">event</span> <span class="nav-text">My Sessions</span>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a href="{{ route('learner.feedback-and-rating.index') }}" class="nav-link {{ request()->is('learner/feedback-and-rating*') ? 'active' : '' }} d-flex align-items-center" data-bs-toggle="tooltip" data-bs-placement="right" title="Feedback & Rating">
+            <span class="material-icons me-2">star_half</span> <span class="nav-text">Feedback & Rating</span>
         </a>
     </li>
 

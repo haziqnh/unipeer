@@ -5,9 +5,9 @@
 @section('content')
 <div class="container">
 
-    <h4 class="fw-bold text-primary mb-4">
+    <h3 class="fw-bold text-primary mb-4">
         Session Requests
-    </h4>
+    </h3>
 
     @if (session('success'))
     <div class="alert alert-success">
