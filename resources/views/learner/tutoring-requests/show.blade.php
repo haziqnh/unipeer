@@ -175,6 +175,12 @@
         </div>
     </div>
     @endif
+    <div class="text-end">
+                <a href="{{ route('learner.tutoring-requests.index') }}"
+                    class="btn btn-outline-secondary">
+                    Back
+                </a>
+            </div>
 
 </div>
 

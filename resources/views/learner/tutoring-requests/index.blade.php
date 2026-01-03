@@ -51,7 +51,8 @@
                     <select name="subject_id" class="form-select" required>
                         <option value="">-- Select Subject --</option>
                         @foreach ($subjects as $subject)
-                        <option value="{{ $subject->id }}">
+                        <option value="{{ $subject->id }}"
+                            {{ old('subject_id') == $subject->id ? 'selected' : '' }}>
                             {{ $subject->name }}
                         </option>
                         @endforeach
@@ -71,7 +72,7 @@
                 <div class="mb-4">
                     <label class="form-label fw-semibold">Notes (Optional)</label>
                     <textarea name="notes" rows="3" class="form-control"
-                        placeholder="What do you need help with?"></textarea>
+                        placeholder="What do you need help with?">{{ old('notes') }}</textarea>
                 </div>
 
                 {{-- Time Slots --}}
@@ -82,13 +83,13 @@
                         <div class="col-md-5">
                             <input type="datetime-local"
                                 name="slots[0][start_at]"
-                                class="form-control" required>
+                                class="form-control" value="{{ old('slots.0.start_at') }}" required>
                         </div>
 
                         <div class="col-md-5">
                             <input type="datetime-local"
                                 name="slots[0][end_at]"
-                                class="form-control" required>
+                                class="form-control" value="{{ old('slots.0.end_at') }}" required>
                         </div>
 
                         <div class="col-md-2"></div>

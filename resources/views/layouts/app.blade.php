@@ -11,7 +11,7 @@
     @stack('styles')
 </head>
 
-<body class="loading">
+<body class="loading bg-light">
 
     <!-- ===== NAVBAR ===== -->
     <header class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
