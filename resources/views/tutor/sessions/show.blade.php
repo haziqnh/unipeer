@@ -17,9 +17,9 @@
     <div class="card shadow-sm border-0">
         <div class="card-body">
 
-            <h4 class="fw-bold text-primary mb-3">
+            <h3 class="fw-bold text-primary mb-3">
                 Session Details
-            </h4>
+            </h3>
 
             <div class="row mb-3">
                 <div class="col-md-6">

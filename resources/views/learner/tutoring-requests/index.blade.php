@@ -41,9 +41,9 @@
             @csrf
 
             <div class="card-body">
-                <h4 class="fw-bold text-primary mb-3">
+                <h3 class="fw-bold text-primary mb-3">
                     Tutoring Request
-                </h4>
+                </h3>
 
                 {{-- Subject --}}
                 <div class="mb-3">

@@ -37,9 +37,9 @@
     {{-- Request Info --}}
     <div class="card shadow-sm mb-4">
         <div class="card-body">
-            <h4 class="fw-bold text-primary">
+            <h3 class="fw-bold text-primary">
                 Tutoring Request - {{ $request->subject->name }}
-            </h4>
+            </h3>
 
             @php
             $statusColors = [

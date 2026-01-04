@@ -57,6 +57,13 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
 
     Route::get('/find-tutors', [App\Http\Controllers\Learner\TutorFinderController::class, 'index'])->name('learner.find-tutor.index');
     Route::get('/find-tutors/{tutor}', [App\Http\Controllers\Learner\TutorFinderController::class, 'show'])->name('learner.tutors.show');
+
+    Route::get('/feedback-and-rating', [App\Http\Controllers\Learner\FeedbackAndRatingController::class, 'index'])->name('learner.feedback-and-rating.index');
+    Route::get('/feedback-and-rating/{session}', [App\Http\Controllers\Learner\FeedbackAndRatingController::class, 'create'])->name('learner.feedback-and-rating.show');
+    Route::post('/feedback-and-rating/{session}', [App\Http\Controllers\Learner\FeedbackAndRatingController::class, 'store'])->name('learner.feedback-and-rating.store');
+
+    Route::get('my-subject', [\App\Http\Controllers\Learner\MySubjectController::class, 'index'])->name('learner.my-subject.index');
+    Route::get('my-subjects/{subject}', [\App\Http\Controllers\Learner\MySubjectController::class, 'show'])->name('learner.my-subject.show');
 });
 
 Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
@@ -76,6 +83,11 @@ Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
          Route::post('/my-sessions/{session}/cancel', [App\Http\Controllers\Tutor\MySessionController::class, 'cancel'])->name('tutor.sessions.cancel');
          Route::get('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'completeForm'])->name('tutor.sessions.complete-form');
          Route::post('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'complete'])->name('tutor.sessions.complete');
+         Route::get('/feedback-and-rating', [App\Http\Controllers\Tutor\FeedbackAndRatingController::class, 'index'])->name('tutor.feedback-and-rating.index');
+        Route::get('/feedback-and-rating/{session}', [App\Http\Controllers\Tutor\FeedbackAndRatingController::class, 'create'])->name('tutor.feedback-and-rating.show');
+        Route::post('/feedback-and-rating/{session}', [App\Http\Controllers\Tutor\FeedbackAndRatingController::class, 'store'])->name('tutor.feedback-and-rating.store');
+        Route::get('my-subject', [\App\Http\Controllers\Tutor\MySubjectController::class, 'index'])->name('tutor.my-subject.index');
+        Route::get('my-subjects/{subject}', [\App\Http\Controllers\Tutor\MySubjectController::class, 'show'])->name('tutor.my-subject.show');
      });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {
