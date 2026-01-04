@@ -93,6 +93,10 @@ Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(f
     Route::post('/users/{user}/roles', [App\Http\Controllers\Admin\UserManagementController::class, 'updateRoles'])->name('admin.users.roles.update');
     Route::post('/users/{user}/deactivate', [App\Http\Controllers\Admin\UserManagementController::class, 'deactivate'])->name('admin.users.deactivate');
     Route::post('/users/{user}/reactivate', [App\Http\Controllers\Admin\UserManagementController::class, 'reactivate'])->name('admin.users.reactivate');
+
+    Route::get('/tutoring-requests', [\App\Http\Controllers\Admin\TutoringRequestController::class, 'index'])->name('admin.tutoring-requests.index');
+    Route::get('/tutoring-requests/{tutoringRequest}', [\App\Http\Controllers\Admin\TutoringRequestController::class, 'show'])->name('admin.tutoring-requests.show');
+    Route::post('/tutoring-requests/{tutoringRequest}/assign', [\App\Http\Controllers\Admin\TutoringRequestController::class, 'assign'])->name('admin.tutoring-requests.assign');
 });
 
 

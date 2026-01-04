@@ -23,6 +23,12 @@
         </a>
     </li>
 
+    <li class="nav-item">
+        <a href="{{ route('admin.tutoring-requests.index') }}" class="nav-link {{ request()->is('admin/tutoring-requests*') ? 'active' : '' }}">
+            <span class="material-icons me-2">school</span> <span class="nav-text">Tutoring Requests</span>
+        </a>
+    </li>
+
     <li class="nav-item mt-auto">
         <a href="#"
             class="nav-link text-danger d-flex align-items-center"
