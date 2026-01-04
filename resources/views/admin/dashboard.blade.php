@@ -6,7 +6,7 @@
 <div class="container-fluid">
 
     <div class="mb-4">
-        <h2 class="mb-1">Welcome, {{ Auth::user()->profile->full_name ?? Auth::user()->name }}!</h2>
+        <h2 class="mb-1">Welcome, {{ Auth::user()->profile->full_name ?? "Admin" }}!</h2>
         <p class="text-muted mb-0">System overview and recent activity.</p>
     </div>
 
