@@ -97,6 +97,10 @@ Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(f
     Route::get('/tutoring-requests', [\App\Http\Controllers\Admin\TutoringRequestController::class, 'index'])->name('admin.tutoring-requests.index');
     Route::get('/tutoring-requests/{tutoringRequest}', [\App\Http\Controllers\Admin\TutoringRequestController::class, 'show'])->name('admin.tutoring-requests.show');
     Route::post('/tutoring-requests/{tutoringRequest}/assign', [\App\Http\Controllers\Admin\TutoringRequestController::class, 'assign'])->name('admin.tutoring-requests.assign');
+    Route::get('/matches', [\App\Http\Controllers\Admin\TutoringMatchController::class, 'index'])->name('admin.matches.index');
+    Route::get('/sessions', [\App\Http\Controllers\Admin\TutoringSessionController::class, 'index'])->name('admin.sessions.index');
+    Route::get('/sessions/{session}', [\App\Http\Controllers\Admin\TutoringSessionController::class, 'show'])->name('admin.sessions.show');
+    Route::post('/sessions/{session}/cancel', [\App\Http\Controllers\Admin\TutoringSessionController::class, 'cancel'])->name('admin.sessions.cancel');
 });
 
 

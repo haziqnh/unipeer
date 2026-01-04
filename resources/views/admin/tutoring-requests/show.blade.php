@@ -3,6 +3,7 @@
 @section('title', 'Tutoring Request Details')
 
 @section('content')
+@include('message')
 <div class="container">
 
     {{-- Request Summary --}}
