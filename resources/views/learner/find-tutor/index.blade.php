@@ -62,11 +62,12 @@
                             class="btn btn-sm btn-outline-primary">
                             View Profile
                         </a>
-
+                        @if (Auth::id() !== $tutor->id)
                         <a href="{{ route('learner.tutoring-requests.index', ['tutor_id' => $tutor->id]) }}"
                             class="btn btn-sm btn-primary">
                             Request Session
                         </a>
+                        @endif
                     </div>
 
                 </div>

@@ -61,12 +61,13 @@
     </div>
 
     {{-- Action --}}
+    @if (Auth::id() !== $tutor->id)
     <div class="text-end">
         <a href="{{ route('learner.tutoring-requests.index', ['tutor_id' => $tutor->id]) }}"
            class="btn btn-primary">
             Request Tutoring Session
         </a>
     </div>
-
+    @endif
 </div>
 @endsection

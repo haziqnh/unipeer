@@ -12,6 +12,7 @@ class MatchingService
     public function autoMatch(TutoringRequest $request): void
     {
         $subjectId = $request->subject_id;
+        $learnerId = $request->learner_id;
 
         $tutors = User::query()
             ->whereHas('roles', fn ($q) =>
@@ -23,6 +24,7 @@ class MatchingService
             ->whereHas('profile', fn ($q) =>
                 $q->where('accepting_new_tutees', true)
             )
+            ->whereKeyNot($learnerId)
             ->get();
 
         $slots = $request->slots;
@@ -84,4 +86,5 @@ class MatchingService
             })
             ->exists();
     }
+    
 }

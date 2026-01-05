@@ -80,7 +80,7 @@ class TutoringRequestController extends Controller
     }
 
     public function store(Request $request, MatchingService $matchingService)
-    {
+    {   
         $preferredTutorId = $request->input('preferred_tutor_id');
 
         $request->validate([
@@ -150,6 +150,12 @@ class TutoringRequestController extends Controller
             if (!$tutor) {
                 return back()->withErrors([
                     'preferred_tutor_id' => 'The selected preferred tutor is invalid.',
+                ])->withInput();
+            }
+            
+            if ($tutor->id === Auth::id()) {
+                return back()->withErrors([
+                    'preferred_tutor_id' => 'You cannot select yourself as a tutor.',
                 ])->withInput();
             }
 
