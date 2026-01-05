@@ -44,7 +44,7 @@
                     <tbody>
                         @forelse ($sessions as $session)
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
+                            <td>#{{ $session->id }}</td>
 
                             <td>
                                 {{ $session->learner->profile->full_name ?? 'Learner' }}
