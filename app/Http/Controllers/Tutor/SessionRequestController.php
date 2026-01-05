@@ -9,6 +9,9 @@ use App\Models\TutoringSession;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Mail\SessionConfirmedMail;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\Mail;
 
 class SessionRequestController extends Controller
 {
@@ -43,7 +46,7 @@ class SessionRequestController extends Controller
         return view('tutor.session-requests.show', compact('request', 'match'));
     }
 
-    public function confirm(Request $req, TutoringRequest $request)
+    public function confirm(Request $req, TutoringRequest $request, NotificationService $ns)
     {
         $req->validate([
             'slot_id' => ['required', 'exists:tutoring_request_slots,id'],
@@ -55,7 +58,10 @@ class SessionRequestController extends Controller
 
         $tutorId = Auth::id();
 
-        DB::transaction(function () use ($request, $slot, $tutorId) {
+        // Intelephense-friendly: store scalar id, refetch model after commit
+        $sessionId = null;
+
+        DB::transaction(function () use ($request, $slot, $tutorId, &$sessionId) {
 
             // Double booking check for Tutor
             $conflict = TutoringSession::where('tutor_id', $tutorId)
@@ -86,7 +92,7 @@ class SessionRequestController extends Controller
             }
 
             // Create Tutoring Session
-            TutoringSession::create([
+            $session = TutoringSession::create([
                 'tutoring_request_id' => $request->id,
                 'tutor_id' => $tutorId,
                 'learner_id' => $request->learner_id,
@@ -98,6 +104,8 @@ class SessionRequestController extends Controller
                 'confirmed_at' => now(),
             ]);
 
+            $sessionId = $session->id;
+
             // Update Match
             $request->matches()
                 ->where('tutor_id', $tutorId)
@@ -105,6 +113,33 @@ class SessionRequestController extends Controller
 
             // Update Request Status
             $request->update(['status' => 'closed']);
+        });
+
+        // Send email + in-system notification AFTER the transaction commits
+        DB::afterCommit(function () use ($sessionId, $request, $tutorId, $ns) {
+
+            if (!$sessionId) {
+                return;
+            }
+
+            /** @var \App\Models\TutoringSession $session */
+            $session = \App\Models\TutoringSession::query()
+                ->with(['tutor.profile', 'learner.profile', 'subject'])
+                ->findOrFail($sessionId);
+
+            Mail::to($session->learner->email)->queue(new \App\Mail\SessionConfirmedMail($session, 'learner'));
+            Mail::to($session->tutor->email)->queue(new \App\Mail\SessionConfirmedMail($session, 'tutor'));
+
+            $ns->sendToUsers(
+                'Tutoring Session Confirmed',
+                'A tutoring session has been confirmed for ' . $session->start_at->format('d M Y, g:i A') . '.',
+                'session_approved',
+                [
+                    'session_id' => $session->id,
+                    'tutoring_request_id' => $request->id,
+                ],
+                [$tutorId, $request->learner_id]
+            );
         });
 
         return redirect()
