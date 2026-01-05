@@ -18,7 +18,7 @@ class TutorApplicationController extends Controller
         $req->validate([
             'fullName' => 'required',
             'email' => 'required|email',
-            'address' => 'required',
+            'address' => 'nullable|string|max:255',
             'phoneNumber' => 'required',
             'icNumber' => 'required',
             'course' => 'required',
@@ -80,8 +80,11 @@ class TutorApplicationController extends Controller
 
     public function tutorApplication()
     {
+        $user = Auth::user();
+        $profile = $user->profile;
         $subjects = Subject::all();
-        return view('learner.tutorApplication', compact('subjects'));
+
+        return view('learner.tutorApplication', compact('user', 'profile', 'subjects'));
     }
 
     public function tutorApplicationSuccess()

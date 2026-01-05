@@ -26,27 +26,31 @@
             <!-- Personal Info -->
             <div class="mb-3">
                 <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="fullName" name="fullName" required>
+                <input type="text" class="form-control text-secondary" id="fullName" name="fullName" readonly value="{{ old('full_name', $profile->full_name) }}" required>
             </div>
 
             <div class="mb-3">
                 <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-                <input type="email" class="form-control" id="email" name="email" required>
+                <input type="email" class="form-control text-secondary" id="email" name="email" readonly value="{{ old('email', $user->email) }}" required>
             </div>
 
             <div class="mb-3">
-                <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="address" name="address" required>
+                <label for="address" class="form-label">Address</label>
+                @if($profile->address === null || $profile->address === '')
+                <input type="text" class="form-control" id="address" name="address">
+                @else   
+                <input type="text" class="form-control text-secondary" id="address" name="address" value="{{ old('address', $profile->address ?? '') }}">
+                @endif
             </div>
 
             <div class="mb-3">
                 <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
-                <input type="number" class="form-control" id="phoneNumber" name="phoneNumber" required>
+                <input type="number" class="form-control text-secondary" id="phoneNumber" name="phoneNumber" readonly value="{{ old('phoneNumber', $profile->phone ?? '') }}" required>
             </div>
 
             <div class="mb-3">
                 <label for="icNumber" class="form-label">IC Number <span class="text-danger">*</span></label>
-                <input type="number" class="form-control" id="icNumber" name="icNumber" required>
+                <input type="number" class="form-control text-secondary" id="icNumber" name="icNumber" readonly value="{{ old('icNumber', $profile->ic_number ?? '') }}" required>
             </div>
 
             <!-- Education -->
@@ -190,6 +194,7 @@
                 <option value="1">1 learner</option>
                 <option value="2">2 learners</option>
                 <option value="3">3 learners</option>
+                <option value="4">4 learners</option>
                 <option value="5">5 learners</option>
             </select>
             </div>
