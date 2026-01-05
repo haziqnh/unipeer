@@ -206,7 +206,7 @@
 
                 <div class="modal-body">
                     <p class="fw-semibold">
-                        This will restore the user’s access to the system.
+                        This will restore the user's access to the system.
                     </p>
                 </div>
 

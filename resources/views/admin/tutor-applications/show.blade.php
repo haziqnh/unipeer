@@ -148,6 +148,13 @@
             </div>
         </div>
 
+        {{-- Admin Remarks (if any) --}}
+        @if ($app->status === 'rejected' && !empty($app->remarks))
+        <div class="mb-4">
+            <h5 class="fw-bold mb-3 text-danger">Rejection Remarks</h5>
+            <p class="fw-semibold">{{ $app->remarks }}</p>
+        </div>
+        @endif
     </div>
 </div>
 
@@ -211,21 +218,38 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
 
-            <div class="modal-body">
-                Are you sure you want to <strong>REJECT</strong> this tutor application?
-            </div>
+            <form action="{{ route('admin.tutor-applications.reject', $app->id) }}" method="POST">
+                @csrf
 
-            <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <div class="modal-body">
+                    <p>
+                        Are you sure you want to <strong>REJECT</strong> this tutor application?
+                    </p>
 
-                <form action="{{ route('admin.tutor-applications.reject', $app->id) }}" method="POST">
-                    @csrf
+                    <div class="mt-3">
+                        <label class="form-label fw-semibold">
+                            Rejection Remarks <span class="text-muted">(optional)</span>
+                        </label>
+
+                        <textarea
+                            name="remarks"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Reason for rejection (visible to admin / applicant if you choose)">
+                        </textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
                     <button type="submit" class="btn btn-danger px-4">
                         Yes, Reject
                     </button>
-                </form>
-
-            </div>
+                </div>
+            </form>
 
         </div>
     </div>

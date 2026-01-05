@@ -34,6 +34,7 @@ class TutorApplication extends Model
         'motivation',
         'communication_skills',
         'confidence_level',
+        'remarks',
     ];
 
     protected $casts = [
