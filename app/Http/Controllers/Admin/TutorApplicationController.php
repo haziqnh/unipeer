@@ -7,6 +7,7 @@ use App\Models\TutorApplication;
 use App\Models\User;
 use App\Models\Subject;
 use App\Services\NotificationService;
+use Illuminate\Http\Request;
 
 class TutorApplicationController extends Controller
 {
@@ -71,11 +72,17 @@ class TutorApplicationController extends Controller
             ->with('success', 'Tutor application approved, role granted and subjects assigned.');
     }
 
-    public function reject($id, NotificationService $ns)
+    public function reject(Request $request, $id, NotificationService $ns)
     {
+        $request->validate([
+            'remarks' => 'nullable|string|max:1000',
+        ]);
+
         $application = TutorApplication::findOrFail($id);
 
+        // Update status and remarks
         $application->status = 'rejected';
+        $application->remarks = $request->remarks;
         $application->save();
 
         // Send notification to user about rejection

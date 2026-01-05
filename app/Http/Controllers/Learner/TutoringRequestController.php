@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Services\MatchingService;
-
+use App\Services\NotificationService;
 
 
 
@@ -79,7 +79,7 @@ class TutoringRequestController extends Controller
         return back()->with('success', 'Auto matching has been retried.');
     }
 
-    public function store(Request $request, MatchingService $matchingService)
+    public function store(Request $request, MatchingService $matchingService, NotificationService $ns)
     {   
         $preferredTutorId = $request->input('preferred_tutor_id');
 
@@ -203,6 +203,13 @@ class TutoringRequestController extends Controller
             $tutoringRequest->update([
                 'status' => 'matched',
             ]);
+
+            // Notify the preferred tutor
+            $ns->sendToUsers(
+                'Tutoring Request Received',
+                'You have received a tutoring request from ' . Auth::user()->profile->full_name,
+                'notifications', null, $preferredTutorId,
+            );
 
             return redirect()
                 ->route('learner.tutoring-requests.show', $tutoringRequest)
