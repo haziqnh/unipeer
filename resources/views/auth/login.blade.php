@@ -1,42 +1,72 @@
 <x-guest-layout>
-    <!-- Left Side (Form) -->
-    <div class="col-md-7 d-flex flex-column justify-content-center align-items-center left-panel">
-        <h3 class="welcome-text mb-4">Welcome back, ready to kickstart your journey in learning?</h3>
-        <div class="login-box text-center bg-white p-4 rounded-4 shadow-lg mb-2">
-            <div class="profile-circle mx-auto">
-                <img src="images/logo.png" alt="Profile Icon" class="img-fluid">
+    <x-auth-session-status class="mb-4" :status="session('status')" />
+
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+
+        <div class="mb-3">
+            <label for="student_id" class="form-label">Student ID</label>
+            <div class="input-group">
+                <span class="input-group-text bg-white @error('student_id') border-danger text-danger @enderror">
+                    <span class="material-icons">person</span>
+                </span>
+                <input type="text"
+                    name="student_id"
+                    id="student_id"
+                    class="form-control @error('student_id') is-invalid @enderror"
+                    value="{{ old('student_id') }}"
+                    placeholder="52123456789" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Enter your Student ID"
+                    required
+                    autofocus>
             </div>
-
-            <form method="POST" action="{{ route('login') }}" class="mt-4">
-                @csrf
-                <div class="mb-3">
-                    <!-- Student ID -->
-                    <!-- <x-input-label for="student_id" :value="__('Student ID')" /> -->
-                    <x-text-input id="student_id" class="form-control form-control-lg" type="text" name="student_id" :value="old('student_id')" placeholder="Student ID" required autofocus />
-                    
-                </div>
-                <div class="mb-3">
-                    <!-- Password -->
-                    <!-- <x-input-label for="password" :value="__('Password')" /> -->
-                    <x-text-input id="password" class="form-control form-control-lg"
-                                    type="password"
-                                    name="password"
-                                    placeholder="Password"
-                                    required autocomplete="current-password" />
-                    <x-input-error :messages="$errors->get('password')" class="mt-2 text-black" />
-                    <x-input-error :messages="$errors->get('student_id')" class="mt-2 text-black" />
-                </div>
-                <div class="mb-3 form-check text-start">
-                    <input id="remember_me" type="checkbox" class="form-check-input" name="remember">
-                    <label for="remember_me" class="form-check-label text-black">{{ __('Remember me') }}</label>
-                </div>
-                <x-primary-button class="btn btn-login btn-lg w-100 mb-2">
-                    {{ __('Log in') }}
-                </x-primary-button>
-                <p style="color: #4b4b4b">or</p>
-                        <button type="button" class="btn btn-register btn-lg w-100" onclick="window.location.href='/register'">Register</button>
-            </form>
-
+            <x-input-error :messages="$errors->get('student_id')" class="mt-2" />
         </div>
-    </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group password-group">
+                <span class="input-group-text bg-white @error('password') border-danger text-danger @enderror">
+                    <span class="material-icons">lock</span>
+                </span>
+                <input type="password"
+                    name="password"
+                    id="passwordInput"
+                    class="form-control @error('password') is-invalid @enderror"
+                    placeholder="Enter your password" data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Enter your password"
+                    required
+                    autocomplete="current-password">
+
+                <span class="input-group-text bg-white password-toggle @error('password') border-danger @enderror"
+                    style="cursor: pointer;"
+                    data-toggle="password"
+                    data-target="passwordInput">
+                    <span class="material-icons">visibility_off</span>
+                </span>
+            </div>
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
+
+        <div class="d-flex justify-content-between mb-3">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="remember" id="remember_me">
+                <label class="form-check-label" for="remember_me">Remember me</label>
+            </div>
+            @if (Route::has('password.request'))
+            <a href="#" class="text-primary small text-decoration-none">Forgot password?</a>
+            @endif
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 login-btn">
+            {{ __('Log in') }}
+        </button>
+    </form>
+
+    <p class="text-center mt-4 small">
+        Don't have an account?
+        <a href="{{ route('register') }}" class="text-primary text-decoration-none fw-bold">Register</a>
+    </p>
 </x-guest-layout>

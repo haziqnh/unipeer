@@ -1,0 +1,169 @@
+$unikl-blue: #002147;
+$unikl-blue-light: lighten($unikl-blue, 28%); // softer navy
+$unikl-orange: #ff7f00;
+$unikl-orange-light: lighten($unikl-orange, 20%); // brighter orange tint
+$white: #ffffff;
+
+/* Prevent layout jumps while loading */
+body.loading * {
+  transition: none !important;
+}
+
+/* Brighter, lighter gradient background */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+
+  background: linear-gradient(135deg,
+      $unikl-blue-light 10%,
+      $unikl-orange-light 90%);
+}
+
+/* Center container */
+.login-container {
+  max-width: 380px;
+  width: 100%;
+  position: relative;
+}
+
+/* Brand */
+.brand-box {
+  .brand-icon {
+    font-size: 42px;
+    color: $unikl-blue;
+  }
+
+  .logo-text {
+    color: $unikl-blue;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+}
+
+/* Login Card */
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+  h4 {
+    color: $unikl-blue;
+    font-weight: 600;
+  }
+
+  .form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .input-group-text {
+    border-radius: 8px 0 0 8px;
+    border-right: none;
+  }
+
+  .form-control {
+    border-radius: 0 8px 8px 0;
+    border-left: none;
+
+    &:focus {
+      border-color: $unikl-blue;
+      box-shadow: 0 0 0 0.15rem rgba($unikl-blue, 0.2);
+    }
+
+  }
+
+  .password-toggle {
+    background: #eef5ff;
+    cursor: pointer;
+
+    .material-icons {
+      color: $unikl-blue;
+    }
+
+  }
+
+  .login-btn {
+    border-radius: 10px;
+    padding: 0.6rem;
+    font-weight: 600;
+    background: $unikl-blue;
+    border-color: $unikl-blue;
+
+    &:hover {
+      background: darken($unikl-blue, 5%);
+    }
+
+  }
+}
+
+/* Error Message Styling */
+.error-text {
+  color: #dc3545; // Bootstrap danger red
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: shake 0.2s ease-in-out 0s 2;
+
+  .material-icons {
+    font-size: 14px;
+  }
+}
+
+/* Red border for invalid inputs */
+.is-invalid {
+  border-color: #dc3545 !important;
+
+  &:focus {
+    box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.2) !important;
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(3px);
+  }
+
+  50% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Custom Tooltip Styling */
+.tooltip-inner {
+  background-color: $unikl-blue !important;
+  color: $white !important;
+  font-size: 0.8rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.tooltip .tooltip-arrow::before {
+  border-top-color: $unikl-blue !important;
+}
+
+/* ===================================
+IMPORT EXTERNAL LIBRARIES
+=================================== */
+@import "../node_modules/bootstrap/scss/bootstrap";
+@import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+@import "../node_modules/material-icons/iconfont/material-icons.css";

@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
+
 // General Controllers
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\NotificationController;
@@ -21,6 +23,19 @@ use App\Http\Controllers\Tutor\TutorAvailabilityController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    if (Auth::check()) {
+        $role = session('active_role', 'learner');
+        switch ($role) {
+            case 'admin':
+            case 'super_admin':
+                return redirect()->route('admin.dashboard');
+            case 'tutor':
+                return redirect()->route('tutor.dashboard');
+            case 'learner':
+            default:
+                return redirect()->route('learner.dashboard');
+        }
+    }
     return view('index');
 });
 
