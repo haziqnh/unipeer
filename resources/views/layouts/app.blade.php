@@ -198,7 +198,6 @@
                     </button>
 
                     <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0">
-                        <li><a class="dropdown-item d-flex align-items-center" href="#"><span class="material-icons me-2 text-primary">person</span>Profile</a></li>
                         <li><a class="dropdown-item d-flex align-items-center" href="{{ route('settings.account') }}"><span class="material-icons me-2 text-success">settings</span>Settings</a></li>
                         <li>
                             <hr class="dropdown-divider">
