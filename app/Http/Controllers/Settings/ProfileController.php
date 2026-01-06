@@ -25,7 +25,7 @@ class ProfileController extends Controller
             'full_name'  => 'required|string',
             'phone'      => 'required|digits_between:9,13',
             'ic_number'  => 'required|digits:12',
-            'address'    => 'nullable|string|max:255',
+            'address'    => 'nullable|string|max:100',
         ]);
 
         $user = Auth::user();

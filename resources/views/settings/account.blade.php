@@ -67,7 +67,7 @@
             <!-- Address -->
             <div class="mb-3">
                 <label class="form-label">Address</label>
-                <textarea name="address" class="form-control">{{ old('address', $profile->address) }}</textarea>
+                <textarea name="address" class="form-control" maxlength="100">{{ old('address', $profile->address) }}</textarea>
             </div>
 
             <button class="btn btn-primary">Save Changes</button>
