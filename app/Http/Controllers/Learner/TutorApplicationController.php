@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Services\NotificationService;
 use App\Models\Subject;
-
+use Carbon\Carbon;
 use App\Models\TutorApplication;
 
 class TutorApplicationController extends Controller
@@ -23,15 +23,29 @@ class TutorApplicationController extends Controller
             'icNumber' => 'required',
             'course' => 'required',
             'startingYear' => 'required|date',
-            'endingYear' => 'required|date',
-            'currentGPA' => 'required|numeric',
-            'studyDuration' => 'required|numeric',
+            'endingYear' => 'required|date|after_or_equal:startingYear',
+            'currentGPA' => 'required|numeric|min:0|max:4',
+            'studyDuration' => 'required|numeric|min:1',
             'subjects' => 'required|array',
             'tutorBefore' => 'required',
             'motivation' => 'required',
             'communicationSkills' => 'required',
             'confidenceLevel' => 'required|integer|min:1|max:5'
-        ]);
+        ]
+        );
+
+        // Validate that the study duration is at least 1 month
+        $start = Carbon::parse($req->startingYear);
+        $end = Carbon::parse($req->endingYear);
+
+
+        if ($start->diffInMonths($end) < 12) {
+            return back()
+                ->withErrors([
+                    'endingYear' => 'Study duration must be at least 1 year.',
+                ])
+                ->withInput();
+        }
 
         TutorApplication::create([
             'user_id' => Auth::id(),
@@ -91,4 +105,5 @@ class TutorApplicationController extends Controller
     {
         return view('learner.tutorApplicationSuccess');
     }
+    
 }

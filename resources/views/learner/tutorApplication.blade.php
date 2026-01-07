@@ -57,8 +57,8 @@
             <h3 class="mt-5 mb-4 text-center text-box-bg">Educational Background</h3>
 
             <div class="mb-3">
-                <label for="course" class="form-label">Course <span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="course" name="course" required>
+                <label for="course" class="form-label">Course </label>
+                <input type="text" class="form-control text-secondary" id="course" name="course" readonly value="Foundation in Computer Technology (FICT)" required>
             </div>
 
             <div class="row g-3">
@@ -74,20 +74,20 @@
             </div>
 
             <div class="mb-3 mt-3">
-                <label for="currentGPA" class="form-label">Current GPA <span class="text-danger">*</span></label>
-                <input type="number" step="0.01" class="form-control" id="currentGPA" name="currentGPA" required>
+                <label for="currentGPA" class="form-label">Current GPA (1–4) <span class="text-danger">*</span></label>
+                <input type="number" step="0.01" min="0" max="4" class="form-control" id="currentGPA" name="currentGPA" required>
             </div>
 
             <div class="mb-3">
-                <label for="studyDuration" class="form-label">Study Duration (in years) <span class="text-danger">*</span></label>
-                <input type="number" class="form-control" id="studyDuration" name="studyDuration" required>
+                <label for="studyDuration" class="form-label">Study Duration (Months) <span class="text-danger">*</span></label>
+                <input type="number" min="1" class="form-control text-secondary" id="studyDuration" name="studyDuration" value="0" readonly required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Subjects to Tutor <span class="text-danger">*</span></label>
 
             <div id="subjectsWrapper">
-            <div class="subject-group mb-2">
+            <div class="subject-group mb-2 d-flex gap-2">
                 <select class="form-select" name="subjects[]" required>
                     <option value="">Select a subject</option>
                     @foreach($subjects as $subject)
@@ -204,7 +204,7 @@
 
             <div class="mb-3">
             <label for="motivation" class="form-label">Why do you want to become a tutor? <span class="text-danger">*</span></label>
-            <textarea class="form-control" id="motivation" name="motivation" rows="3" required></textarea>
+            <textarea class="form-control" id="motivation" name="motivation" rows="3" max="500" required></textarea>
             </div>
 
             <div class="mb-3">
@@ -229,18 +229,31 @@
 </div>
 
 <script>
-document.getElementById('addSubjectBtn').addEventListener('click', function () {
-    const wrapper = document.getElementById('subjectsWrapper');
+const subjectsWrapper = document.getElementById('subjectsWrapper');
+const addSubjectBtn = document.getElementById('addSubjectBtn');
 
-    // Clone the first dropdown
-    const firstSelect = wrapper.querySelector('.subject-group');
-    const clone = firstSelect.cloneNode(true); 
+addSubjectBtn.addEventListener('click', function () {
+    const firstGroup = subjectsWrapper.querySelector('.subject-group');
+    const clone = firstGroup.cloneNode(true);
 
-    // Clear any selected value
+    // reset dropdown
     clone.querySelector('select').value = "";
 
-    // Append it
-    wrapper.appendChild(clone);
+    // create remove icon button (only for clones)
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'btn btn-outline-danger remove-subject-btn d-flex align-items-center';
+    removeBtn.innerHTML = '<span class="material-icons">close</span>';
+
+    clone.appendChild(removeBtn);
+    subjectsWrapper.appendChild(clone);
+});
+
+// remove subject
+subjectsWrapper.addEventListener('click', function (e) {
+    if (e.target.closest('.remove-subject-btn')) {
+        e.target.closest('.subject-group').remove();
+    }
 });
 
 // Show/hide tutoring experience fields
@@ -262,5 +275,66 @@ tutorNo.addEventListener('change', () => {
     document.getElementById('teachingType').required = false;
 });
 
+// Set study duration based on starting and ending year
+const startingYearInput = document.getElementById('startingYear');
+const endingYearInput = document.getElementById('endingYear');
+const studyDurationInput = document.getElementById('studyDuration');
+
+function calculateStudyDuration() {
+    studyDurationInput.value = '';
+
+    if (!startingYearInput.value || !endingYearInput.value) return;
+
+    const start = new Date(startingYearInput.value);
+    const end = new Date(endingYearInput.value);
+
+    let years = end.getFullYear() - start.getFullYear();
+    let months = end.getMonth() - start.getMonth();
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    if (end.getDate() < start.getDate()) {
+        months--;
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+    }
+
+    const totalMonths = years * 12 + months;
+
+    // less than 1 year
+    if (totalMonths < 12) {
+        endingYearInput.setCustomValidity(
+            'Study duration must be at least 1 year.'
+        );
+        endingYearInput.reportValidity();
+        return;
+    }
+
+    endingYearInput.setCustomValidity('');
+
+    // store numeric value (important for backend)
+    studyDurationInput.value = totalMonths;
+}
+
+startingYearInput.addEventListener('change', function () {
+    endingYearInput.min = this.value;
+    calculateStudyDuration();
+});
+
+endingYearInput.addEventListener('change', calculateStudyDuration);
+
+const gpaInput = document.getElementById('currentGPA');
+gpaInput.addEventListener('input', () => {
+    if (parseFloat(gpaInput.value) > 4) {
+        gpaInput.setCustomValidity('GPA cannot exceed 4.00.');
+    } else {
+        gpaInput.setCustomValidity('');
+    }
+});
 </script>
 @endsection
