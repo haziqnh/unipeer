@@ -55,9 +55,6 @@
                 <input class="form-check-input" type="checkbox" name="remember" id="remember_me">
                 <label class="form-check-label" for="remember_me">Remember me</label>
             </div>
-            @if (Route::has('password.request'))
-            <a href="#" class="text-primary small text-decoration-none">Forgot password?</a>
-            @endif
         </div>
 
         <button type="submit" class="btn btn-primary w-100 login-btn">
