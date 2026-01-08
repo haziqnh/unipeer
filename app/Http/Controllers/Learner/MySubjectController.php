@@ -18,11 +18,17 @@ class MySubjectController extends Controller
         // Get distinct subjects from sessions for this learner
         $subjects = Subject::whereIn('id', function ($query) use ($userId) {
             $query->select('subject_id')
-                  ->from('tutoring_sessions')
-                  ->where('learner_id', $userId);
+                ->from('tutoring_sessions')
+                ->where('learner_id', $userId);
         })->get();
 
-        return view('learner.my-subject.index', compact('subjects'));
+        // Sessions enrolled count per subject 
+        $sessionCount = TutoringSession::where('learner_id', $userId)
+            ->selectRaw('subject_id, COUNT(*) as count')
+            ->groupBy('subject_id')
+            ->pluck('count', 'subject_id');
+
+        return view('learner.my-subject.index', compact('subjects', 'sessionCount'));
     }
 
     // Show all sessions for a particular subject
@@ -39,5 +45,4 @@ class MySubjectController extends Controller
 
         return view('learner.my-subject.show', compact('subject', 'sessions'));
     }
-
 }
