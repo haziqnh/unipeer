@@ -10,7 +10,7 @@
     <div class="row g-4">
         @forelse ($subjects as $subject)
         <div class="col-md-4">
-            <div class="card shadow-sm h-100 border-0">
+            <div class="card shadow-sm h-100 border-1">
 
                 <div class="card-body d-flex flex-column">
 

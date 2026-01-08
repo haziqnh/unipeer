@@ -46,7 +46,7 @@
     {{-- Info message --}}
     @if ($session->status === 'confirmed')
     <div class="alert alert-primary">
-        <p>This session has been <b>confirmed</b>. Please attend the session at the scheduled time. 
+        <p>This session has been <b>confirmed</b>. Please contact your tutor for more details and kindly attend the session at the scheduled time. 
         Should you need to cancel, please do so at least 48 hours in advance by directly contacting your tutor.</p>
     </div>
     @endif
