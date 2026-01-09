@@ -106,13 +106,14 @@
                         </p>
 
                         <p class="about-text mb-4">
-                            The system supports both compulsory and voluntary participation,
-                            ensuring that students with low CGPA receive the help they need,
-                            while high-performing students gain valuable experience as peer tutors.
+                            Key features of UNIPeer include session scheduling, tutor-learner matching,
+                            and feedback collection.
+                            The platform aims to enhance the academic experience by fostering collaboration and
+                            knowledge-sharing among students.
                         </p>
 
                         <ul class="about-list">
-                            <li><i class="bi bi-check-circle-fill"></i> Automated tutor–learner matching</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Automated tutor-learner matching</li>
                             <li><i class="bi bi-check-circle-fill"></i> Session tracking and feedback</li>
                             <li><i class="bi bi-check-circle-fill"></i> Centralized reporting and analytics</li>
                         </ul>
@@ -140,7 +141,7 @@
                 <div class="col-lg-5">
                     <h5 class="footer-heading">Contact</h5>
                     <ul class="footer-contact">
-                        <li><i class="bi bi-envelope-fill"></i> unipeer-support@unikl.edu.my</li>
+                        <li><i class="bi bi-envelope-fill"></i> support@unipeer.my</li>
                         <li><i class="bi bi-telephone-fill"></i> +603-2175 4000</li>
                         <li><i class="bi bi-geo-alt-fill"></i> UniKL MIIT, Kuala Lumpur</li>
                     </ul>

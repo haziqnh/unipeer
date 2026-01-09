@@ -17,6 +17,14 @@
                     {{ $tutor->profile->bio ?? 'No bio provided.' }}
                 </p> --}}
 
+                {{-- Tutor Information --}}
+                <div class="mb-2">
+                    <p class="mb-1">
+                        <strong>Email:</strong>
+                        {{ $tutor->email }}
+                    </p>
+                </div>
+
                 {{-- Subjects --}}
                 <div>
                     @foreach ($tutor->tutorSubjects as $subject)
