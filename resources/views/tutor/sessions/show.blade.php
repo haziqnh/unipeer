@@ -27,6 +27,12 @@
                     <div>
                         {{ $session->learner->profile->full_name ?? 'Learner' }}
                     </div>
+                    <div> 
+                        Email: {{ $session->learner->email }}
+                    </div>
+                    <div> 
+                        Phone: {{ $session->learner->profile->phone ?? 'N/A' }}
+                    </div>
                 </div>
 
                 <div class="col-md-6">

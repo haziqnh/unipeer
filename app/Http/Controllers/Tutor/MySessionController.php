@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Tutor;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\TutoringSession;
+use App\Services\NotificationService;
 use Illuminate\Support\Facades\Auth;
 
 class MySessionController extends Controller
@@ -32,7 +33,7 @@ class MySessionController extends Controller
         return view('tutor.sessions.show', compact('session'));
     }
 
-    public function cancel(TutoringSession $session)
+    public function cancel(TutoringSession $session, NotificationService $ns)
     {
         abort_if($session->tutor_id !== Auth::id(), 403);
         abort_if($session->status !== 'confirmed', 403);
@@ -40,6 +41,15 @@ class MySessionController extends Controller
         $session->update([
             'status' => 'cancelled',
         ]);
+
+        // Notify learner about cancellation
+        $ns->sendToUsers(
+            'Session Cancelled',
+            'Your tutoring session scheduled on ' . $session->start_at->format('Y-m-d H:i') . ' has been cancelled by the tutor.',
+            'session_cancelled',
+            ['session_id' => $session->id],
+            [$session->learner_id]
+        );
 
         return back()->with('tutor.sessions.index')->with('success', 'Session cancelled successfully.');
     }

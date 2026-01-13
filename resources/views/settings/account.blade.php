@@ -49,19 +49,19 @@
             <!-- Full Name -->
             <div class="mb-3">
                 <label class="form-label">Full Name <span class="text-danger">*</span></label>
-                <input type="text" name="full_name" value="{{ old('full_name', $profile->full_name) }}" class="form-control">
+                <input type="text" name="full_name" maxlength="50" value="{{ old('full_name', $profile->full_name) }}" class="form-control">
             </div>
 
             <!-- IC Number -->
             <div class="mb-3">
                 <label class="form-label">IC Number <span class="text-danger">*</span></label>
-                <input type="text" name="ic_number" value="{{ old('ic_number', $profile->ic_number) }}" class="form-control">
+                <input type="text" name="ic_number" maxlength="12" value="{{ old('ic_number', $profile->ic_number) }}" class="form-control">
             </div>
 
             <!-- Phone -->
             <div class="mb-3">
                 <label class="form-label">Phone Number <span class="text-danger">*</span></label>
-                <input type="text" name="phone" value="{{ old('phone', $profile->phone) }}" class="form-control">
+                <input type="text" name="phone" maxlength="11" value="{{ old('phone', $profile->phone) }}" class="form-control">
             </div>
 
             <!-- Address -->

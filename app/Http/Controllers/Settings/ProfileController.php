@@ -22,7 +22,7 @@ class ProfileController extends Controller
     {
         $request->validate([
             'email'      => 'required|email',
-            'full_name'  => 'required|string',
+            'full_name'  => 'required|string|max:50',
             'phone'      => 'required|digits_between:9,13',
             'ic_number'  => 'required|digits:12',
             'address'    => 'nullable|string|max:100',
