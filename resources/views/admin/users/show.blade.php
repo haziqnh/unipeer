@@ -35,6 +35,13 @@
                 </p>
             </div>
 
+            <div class ="col-md-6">
+                <p class="mb-1 text-muted">Student ID</p>
+                <p class="fw-semibold">
+                    {{ $user->student_id }}
+                </p>
+            </div>
+
             <div class="col-md-6">
                 <p class="mb-1 text-muted">Email</p>
                 <p class="fw-semibold">
