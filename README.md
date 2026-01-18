@@ -1,59 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# UNIPeer
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**UNIPeer** is a web-based **Peer Tutoring Management System** built as a **Final Year Project (FYP)** by students from **UniKL MIIT**.  
+It connects students who need academic help (**learners**) with students who can teach (**tutors**), and provides a structured way to manage tutoring sessions, feedback, and administration.
 
-## About Laravel
+Demo: https://unipeer.my
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Shared (All Users)
+- Authentication (login/register)
+- Notifications (view, mark as read, mark all as read)
+- Account settings (update profile details)
+- Password settings (change password)
+- Role switching (for users with multiple roles)
+- Account status enforcement (active/deactivated/suspended via middleware)
 
-## Learning Laravel
+### Learner
+- Learner dashboard
+- Learning goals (create/update/delete)
+- Tutor application (apply to become a tutor)
+- Tutoring requests (create/view/cancel)
+- Tutor matching (select/accept a matched tutor)
+- Find tutors (browse/filter, view tutor details)
+- My sessions (view list & details)
+- Feedback & rating (submit after session)
+- My subjects (view enrolled subjects + sessions per subject)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Tutor
+- Tutor dashboard (stats + upcoming sessions)
+- Availability management (add/update/delete/toggle)
+- Session requests (view matched requests, confirm slot to create session)
+- My sessions (view, cancel, mark completed with attendance status)
+- Feedback & rating
+- My subjects (view subjects + sessions per subject)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Admin
+- Admin dashboard (reporting & overview)
+- Subject management (CRUD)
+- Tutor application management (review/approve/reject with remarks)
+- User management (list/search/filter users, view user details, manage roles, deactivate accounts)
+- Tutoring Session Management (Manual Match, etc)
+  
+---
 
-## Laravel Sponsors
+## Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Backend:** PHP (Laravel 12)
+- **Frontend:** Blade templates
+- **Styling:** Bootstrap 5
+- **Build tools:** Vite (Laravel Vite plugin)
+- **Database:** Tested with MySQL
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Project Structure
 
-## Contributing
+- `app/` — application logic (Models, Controllers, Middleware, etc.)
+- `routes/web.php` — web routes (role-based route groups: learner/tutor/admin)
+- `resources/views/` — Blade templates (UI)
+- `public/` — public assets (compiled CSS/JS, images, etc.)
+- `database/` — migrations/seeders
+- `config/` — Laravel configuration
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Roles & Access
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+UNIPeer is organized around roles:
+- **Learner**
+- **Tutor**
+- **Admin** | *Super Admin is only planned for the future implementation at the moment.*
 
-## Security Vulnerabilities
+After login, users are redirected to the appropriate dashboard based on their active role.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Team
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Developed by a group of Diploma in IT students from **UniKL MIIT** as a Final Year Project.
+
+> Team Members:
+- Ahmad Haziq bin Nor Hassan
+- Ahmad Nusral Danial bin Amran
+- Ahmad Amirul Aqmal bin Mohd Zaini
+- Aariz Ryan bin Akhtar Razul
+
+---
+
+## Acknowledgements
+
+- UniKL MIIT (supervisors/lecturers)
+- Laravel community & open-source packages used in this project
+
+---
+
+*We acknowledge that further improvements are still required before the system can be deployed for real-world use. Ultimately, this project reflects our effort to bring the ideas formed during our academic journey into practice as part of our Final Year Project. Moving forward, we remain committed to learning, improving our skills, and continuing to refine the system as we gain more experience in the future.*
