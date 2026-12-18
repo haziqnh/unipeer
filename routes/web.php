@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 // General Controllers
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Settings\GoogleAccountController;
 
 // Learner Controllers
 use App\Http\Controllers\Learner\DashboardController as LearnerDashboard;
@@ -47,6 +48,12 @@ Route::middleware(['auth', 'account.status'])->group(function () {
     Route::put('/settings/account', [ProfileController::class, 'updateAccount'])->name('settings.account.update');
     Route::get('/settings/password', [\App\Http\Controllers\Settings\PasswordController::class, 'edit'])->name('settings.password');
     Route::put('/settings/password', [\App\Http\Controllers\Settings\PasswordController::class, 'update'])->name('settings.password.update');
+    Route::get('/settings/google/connect', [GoogleAccountController::class, 'connect'])
+        ->middleware('throttle:10,1')->name('settings.google.connect');
+    Route::get('/settings/google/callback', [GoogleAccountController::class, 'callback'])
+        ->middleware('throttle:10,1')->name('settings.google.callback');
+    Route::delete('/settings/google', [GoogleAccountController::class, 'disconnect'])
+        ->name('settings.google.disconnect');
     Route::post('/switch-role', [\App\Http\Controllers\RoleSwitchController::class, 'switch'])->name('switch.role');
 });
 
@@ -82,28 +89,28 @@ Route::middleware(['role:learner,tutor', 'profile.complete', 'account.status'])-
 });
 
 Route::middleware(['role:tutor', 'profile.complete', 'account.status'])
-     ->prefix('tutor')
-     ->group(function () {
-         Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('tutor.dashboard');
-         Route::get('/availability', [TutorAvailabilityController::class, 'index'])->name('tutor.availability.index');
-         Route::post('/availability', [TutorAvailabilityController::class, 'store'])->name('tutor.availability.store');
-         Route::put('/availability/{availability}', [TutorAvailabilityController::class, 'update'])->name('tutor.availability.update');
-         Route::delete('/availability/{availability}', [TutorAvailabilityController::class, 'destroy'])->name('tutor.availability.destroy');
-         Route::post('/availability/{availability}/toggle', [TutorAvailabilityController::class, 'toggle'])->name('tutor.availability.toggle');
-         Route::get('/session-requests', [App\Http\Controllers\Tutor\SessionRequestController::class, 'index'])->name('tutor.session-requests.index');
-         Route::get('/session-requests/{request}', [App\Http\Controllers\Tutor\SessionRequestController::class, 'show'])->name('tutor.session-requests.show');
-         Route::post('/session-requests/{request}/confirm', [App\Http\Controllers\Tutor\SessionRequestController::class, 'confirm'])->name('tutor.session-requests.confirm');
-         Route::get('/my-sessions', [App\Http\Controllers\Tutor\MySessionController::class, 'index'])->name('tutor.sessions.index');
-         Route::get('/my-sessions/{session}', [App\Http\Controllers\Tutor\MySessionController::class, 'show'])->name('tutor.sessions.show');
-         Route::post('/my-sessions/{session}/cancel', [App\Http\Controllers\Tutor\MySessionController::class, 'cancel'])->name('tutor.sessions.cancel');
-         Route::get('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'completeForm'])->name('tutor.sessions.complete-form');
-         Route::post('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'complete'])->name('tutor.sessions.complete');
-         Route::get('/feedback-and-rating', [App\Http\Controllers\Tutor\FeedbackAndRatingController::class, 'index'])->name('tutor.feedback-and-rating.index');
+    ->prefix('tutor')
+    ->group(function () {
+        Route::get('/dashboard', [TutorDashboard::class, 'index'])->name('tutor.dashboard');
+        Route::get('/availability', [TutorAvailabilityController::class, 'index'])->name('tutor.availability.index');
+        Route::post('/availability', [TutorAvailabilityController::class, 'store'])->name('tutor.availability.store');
+        Route::put('/availability/{availability}', [TutorAvailabilityController::class, 'update'])->name('tutor.availability.update');
+        Route::delete('/availability/{availability}', [TutorAvailabilityController::class, 'destroy'])->name('tutor.availability.destroy');
+        Route::post('/availability/{availability}/toggle', [TutorAvailabilityController::class, 'toggle'])->name('tutor.availability.toggle');
+        Route::get('/session-requests', [App\Http\Controllers\Tutor\SessionRequestController::class, 'index'])->name('tutor.session-requests.index');
+        Route::get('/session-requests/{request}', [App\Http\Controllers\Tutor\SessionRequestController::class, 'show'])->name('tutor.session-requests.show');
+        Route::post('/session-requests/{request}/confirm', [App\Http\Controllers\Tutor\SessionRequestController::class, 'confirm'])->name('tutor.session-requests.confirm');
+        Route::get('/my-sessions', [App\Http\Controllers\Tutor\MySessionController::class, 'index'])->name('tutor.sessions.index');
+        Route::get('/my-sessions/{session}', [App\Http\Controllers\Tutor\MySessionController::class, 'show'])->name('tutor.sessions.show');
+        Route::post('/my-sessions/{session}/cancel', [App\Http\Controllers\Tutor\MySessionController::class, 'cancel'])->name('tutor.sessions.cancel');
+        Route::get('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'completeForm'])->name('tutor.sessions.complete-form');
+        Route::post('/my-sessions/{session}/complete', [App\Http\Controllers\Tutor\MySessionController::class, 'complete'])->name('tutor.sessions.complete');
+        Route::get('/feedback-and-rating', [App\Http\Controllers\Tutor\FeedbackAndRatingController::class, 'index'])->name('tutor.feedback-and-rating.index');
         Route::get('/feedback-and-rating/{session}', [App\Http\Controllers\Tutor\FeedbackAndRatingController::class, 'create'])->name('tutor.feedback-and-rating.show');
         Route::post('/feedback-and-rating/{session}', [App\Http\Controllers\Tutor\FeedbackAndRatingController::class, 'store'])->name('tutor.feedback-and-rating.store');
         Route::get('my-subject', [\App\Http\Controllers\Tutor\MySubjectController::class, 'index'])->name('tutor.my-subject.index');
         Route::get('my-subjects/{subject}', [\App\Http\Controllers\Tutor\MySubjectController::class, 'show'])->name('tutor.my-subject.show');
-     });
+    });
 
 Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', [AdminDashboard::class, 'dashboard'])->name('admin.dashboard');
@@ -132,4 +139,4 @@ Route::middleware(['auth', 'role:admin, super_admin'])->prefix('admin')->group(f
 
 
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

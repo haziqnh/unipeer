@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Mail\SessionConfirmedMail;
 use App\Services\NotificationService;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class SessionRequestController extends Controller
 {
@@ -140,6 +141,12 @@ class SessionRequestController extends Controller
                 ],
                 [$tutorId, $request->learner_id]
             );
+
+            //Log::info('Dispatching calendar sync', ['session' => $session->id]);
+
+            foreach ([$session->tutor_id, $session->learner_id] as $userId) {
+                \App\Jobs\SyncSessionToGoogleCalendar::dispatch($session->id, $userId);
+            }
         });
 
         return redirect()
