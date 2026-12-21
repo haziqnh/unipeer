@@ -42,6 +42,10 @@ class MySessionController extends Controller
             'status' => 'cancelled',
         ]);
 
+        foreach ([$session->tutor_id, $session->learner_id] as $userId) {
+            \App\Jobs\RemoveSessionFromGoogleCalendar::dispatch($session->id, $userId);
+        }
+
         // Notify learner about cancellation
         $ns->sendToUsers(
             'Session Cancelled',
@@ -53,7 +57,7 @@ class MySessionController extends Controller
 
         return back()->with('tutor.sessions.index')->with('success', 'Session cancelled successfully.');
     }
-    
+
     public function completeForm(TutoringSession $session)
     {
         abort_if($session->tutor_id !== Auth::id(), 403);
@@ -67,7 +71,7 @@ class MySessionController extends Controller
     {
         abort_if($session->tutor_id !== Auth::id(), 403);
         abort_if($session->status !== 'confirmed', 403);
-        
+
         $request->validate([
             'attendance_status' => 'required|in:present,absent,excused',
         ]);
@@ -78,6 +82,5 @@ class MySessionController extends Controller
         ]);
 
         return redirect()->route('tutor.sessions.index')->with('success', 'Session marked as completed.');
-
     }
 }
