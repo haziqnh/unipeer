@@ -83,6 +83,10 @@ class TutoringSessionController extends Controller
         $session->status = 'cancelled';
         $session->save();
 
+        foreach ([$session->tutor_id, $session->learner_id] as $userId) {
+            \App\Jobs\RemoveSessionFromGoogleCalendar::dispatch($session->id, $userId);
+        }
+
         // Notify tutor and learner about cancellation
         // NotificationService::notifySessionCancelled($session);
 

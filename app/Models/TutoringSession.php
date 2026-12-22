@@ -50,4 +50,9 @@ class TutoringSession extends Model
     {
         return $this->hasMany(FeedbackAndRating::class, 'session_id');
     }
+
+    public function calendarEvents()
+    {
+        return $this->hasMany(SessionCalendarEvent::class, 'tutoring_session_id');
+    }
 }

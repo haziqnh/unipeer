@@ -71,9 +71,9 @@ class User extends Authenticatable
     public function notifications()
     {
         return $this->belongsToMany(Notification::class, 'notification_user')
-                    ->withPivot('read_at')
-                    ->withTimestamps()
-                    ->using(\App\Models\NotificationUser::class);
+            ->withPivot('read_at')
+            ->withTimestamps()
+            ->using(\App\Models\NotificationUser::class);
     }
 
     // unread notifications
@@ -121,5 +121,15 @@ class User extends Authenticatable
     public function availabilities()
     {
         return $this->hasMany(TutorAvailability::class, 'tutor_id');
+    }
+
+    public function linkedAccounts()
+    {
+        return $this->hasMany(LinkedAccount::class);
+    }
+
+    public function googleAccount()
+    {
+        return $this->hasOne(LinkedAccount::class)->where('provider', 'google');
     }
 }
