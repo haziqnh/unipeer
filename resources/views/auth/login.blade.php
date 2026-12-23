@@ -2,7 +2,12 @@
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('login') }}">
+        @if ($errors->any())
+        <div style="color:red">{{ implode(' | ', $errors->all()) }}</div>
+        @endif
+        
         @csrf
+        
 
         <div class="mb-3">
             <label for="student_id" class="form-label">Student ID</label>
