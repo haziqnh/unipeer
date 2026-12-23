@@ -12,7 +12,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-       $this->app->bind(\App\Services\Otp\OtpSender::class, \App\Services\Otp\EmailOtpSender::class);
+        //
     }
 
     /**

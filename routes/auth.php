@@ -22,9 +22,6 @@ Route::middleware('guest')->group(function () {
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 
-    Route::get('otp', [AuthenticatedSessionController::class, 'showOtp'])->name('otp.show');
-    Route::post('otp', [AuthenticatedSessionController::class, 'verifyOtp'])->name('otp.verify');
-
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');
 
@@ -36,7 +33,6 @@ Route::middleware('guest')->group(function () {
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
-        
 });
 
 Route::middleware('auth')->group(function () {
