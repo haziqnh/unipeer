@@ -55,6 +55,13 @@
         <h1>Check your email</h1>
         <p>We sent a 6-digit code to your registered email. It expires in 5 minutes.</p>
 
+        @if (!empty($sendFailed))
+            <div class="error" style="margin-bottom:12px">We couldn't send the verification code. Please press "Resend code".</div>
+        @endif
+        @if (session('status'))
+            <p style="color:#198754">{{ session('status') }}</p>
+        @endif
+
         <form method="POST" action="{{ route('otp.verify') }}">
             @csrf
             <input type="text" name="code" inputmode="numeric" maxlength="6"
@@ -65,6 +72,11 @@
             @enderror
 
             <button type="submit">Verify</button>
+        </form>
+
+        <form method="POST" action="{{ route('otp.resend') }}">
+            @csrf
+            <button type="submit" style="background:#fff;color:#1a6ed8;border:1px solid #1a6ed8">Resend code</button>
         </form>
 
         <a class="back" href="{{ route('login') }}">Back to login</a>

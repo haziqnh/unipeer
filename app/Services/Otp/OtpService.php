@@ -1,8 +1,10 @@
 <?php
 namespace App\Services\Otp;
 
+use App\Jobs\SendLoginOtpJob;
 use App\Models\LoginOtp;
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 
 class OtpService
@@ -20,7 +22,10 @@ class OtpService
             'expires_at' => now()->addMinutes(5),
         ]);
 
-        return $this->sender->send($user->email, $code);
+        Cache::forget(SendLoginOtpJob::failedKey($user->id));
+        SendLoginOtpJob::dispatch($user->id, $user->email, $code);
+
+        return true;
     }
 
     public function verify(User $user, string $code): bool
