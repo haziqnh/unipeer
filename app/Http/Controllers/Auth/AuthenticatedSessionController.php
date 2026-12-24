@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Jobs\SendLoginOtpJob;
 use App\Models\User;
 use App\Services\Otp\OtpService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -66,7 +68,25 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('login');
         }
 
-        return view('auth.otp');
+        $sendFailed = Cache::has(SendLoginOtpJob::failedKey($request->session()->get('pending_user_id')));
+
+        return view('auth.otp', compact('sendFailed'));
+    }
+
+    /**
+     * Resend the code (queued) for the pending login.
+     */
+    public function resendOtp(Request $request, OtpService $otp): RedirectResponse
+    {
+        $user = User::find($request->session()->get('pending_user_id'));
+
+        if (! $user) {
+            return redirect()->route('login');
+        }
+
+        $otp->issue($user);
+
+        return redirect()->route('otp.show')->with('status', 'A new code is on its way.');
     }
 
     /**

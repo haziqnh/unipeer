@@ -24,6 +24,8 @@ Route::middleware('guest')->group(function () {
 
     Route::get('otp', [AuthenticatedSessionController::class, 'showOtp'])->name('otp.show');
     Route::post('otp', [AuthenticatedSessionController::class, 'verifyOtp'])->name('otp.verify');
+    Route::post('otp/resend', [AuthenticatedSessionController::class, 'resendOtp'])
+        ->middleware('throttle:3,1')->name('otp.resend');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');
