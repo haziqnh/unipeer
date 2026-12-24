@@ -14,11 +14,11 @@ use RuntimeException;
 
 class GoogleCalendarService
 {
-    private const API   = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
     private const TOKEN = 'https://oauth2.googleapis.com/token';
 
     /**
      * Create the event in this user's calendar (or update it if we already made one).
+     * Calendar calls are routed through the UNIPeer Express gateway.
      * Returns null if the user has no linked Google account.
      */
     public function syncSession(TutoringSession $session, User $user, bool $withMeet = false): ?SessionCalendarEvent
@@ -34,8 +34,13 @@ class GoogleCalendarService
         $body = $this->buildEventBody($session, $user);
 
         if ($existing) {
-            $response = $this->client($account)
-                ->patch(self::API . '/' . $existing->google_event_id, $body);
+            $response = $this->gateway()->patch(
+                $this->gatewayUrl('/' . $existing->google_event_id),
+                [
+                    'accessToken' => $this->validAccessToken($account),
+                    'eventBody'   => $body,
+                ]
+            );
 
             if ($response->successful()) {
                 return $existing;
@@ -56,10 +61,11 @@ class GoogleCalendarService
             ];
         }
 
-        $response = $this->client($account)
-            ->withQueryParameters(['conferenceDataVersion' => $withMeet ? 1 : 0])
-            ->post(self::API, $body)
-            ->throw();
+        $response = $this->gateway()->post($this->gatewayUrl(), [
+            'accessToken' => $this->validAccessToken($account),
+            'eventBody'   => $body,
+            'withMeet'    => $withMeet,
+        ])->throw();
 
         return SessionCalendarEvent::create([
             'tutoring_session_id' => $session->id,
@@ -81,7 +87,11 @@ class GoogleCalendarService
         }
 
         if ($account) {
-            $response = $this->client($account)->delete(self::API . '/' . $record->google_event_id);
+            $response = $this->gateway()->send(
+                'DELETE',
+                $this->gatewayUrl('/' . $record->google_event_id),
+                ['json' => ['accessToken' => $this->validAccessToken($account)]]
+            );
 
             // 404/410 = already gone, which is fine
             if (! $response->successful() && ! in_array($response->status(), [404, 410])) {
@@ -116,10 +126,17 @@ class GoogleCalendarService
         ];
     }
 
-    /** An HTTP client pre-loaded with a valid bearer token. */
-    private function client(LinkedAccount $account): PendingRequest
+    /** An HTTP client that talks to the Express gateway with the shared API key. */
+    private function gateway(): PendingRequest
     {
-        return Http::withToken($this->validAccessToken($account))->acceptJson();
+        return Http::withHeaders(['x-api-key' => config('services.gateway.key')])
+            ->acceptJson()
+            ->timeout(20);
+    }
+
+    private function gatewayUrl(string $suffix = ''): string
+    {
+        return rtrim(config('services.gateway.url'), '/') . '/calendar/events' . $suffix;
     }
 
     private function validAccessToken(LinkedAccount $account): string
